@@ -39,8 +39,8 @@ export default function Screen({ id, morph }) {
       // Everything keeps breathing after it lands. Uses y and rotation so it never fights the entrance.
       gsap.utils.toArray('.float').forEach((el, i) => {
         gsap.to(el, {
-          y: gsap.utils.random(-9, 9),
-          rotation: gsap.utils.random(-2, 2),
+          y: gsap.utils.random(-4, 4),
+          rotation: gsap.utils.random(-0.6, 0.6),
           duration: gsap.utils.random(0.9, 1.8),
           delay: 1 + i * 0.07,
           ease: 'sine.inOut',

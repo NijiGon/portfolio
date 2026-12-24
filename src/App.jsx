@@ -82,7 +82,7 @@ export default function App() {
   return (
     <div ref={root} className="app">
       <div className="backdrop" aria-hidden="true" />
-      <Chaos />
+      <Chaos screen={target} />
       <div className="stage">
         {view.id === 'menu' ? (
           <Menu key="menu" initial={view.from} morph={view.morph} />
