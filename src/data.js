@@ -22,15 +22,24 @@ export const projects = [
   { name: 'Tiny Heist', rank: 'C', summary: 'Placeholder: a browser puzzle game made in one weekend.', tech: ['Canvas', 'JavaScript'], link: 'https://example.com' },
 ]
 
-// level is 1 to 10
+// core: true makes a skill big and loud
 export const skills = [
-  { name: 'JavaScript', level: 9 },
-  { name: 'React', level: 8 },
-  { name: 'CSS', level: 8 },
-  { name: 'TypeScript', level: 7 },
-  { name: 'Node.js', level: 6 },
-  { name: 'Python', level: 5 },
+  { name: 'JavaScript', core: true },
+  { name: 'React', core: true },
+  { name: 'CSS', core: true },
+  { name: 'TypeScript' },
+  { name: 'GSAP', core: true },
+  { name: 'Node.js' },
+  { name: 'Python' },
+  { name: 'Git' },
+  { name: 'Figma' },
+  { name: 'Vite' },
+  { name: 'SQL' },
+  { name: 'Testing' },
 ]
+
+// Words that scroll across the background
+export const shouts = ['Take the request', 'Build it loud', 'Ship it', 'No boring pixels']
 
 export const experience = [
   { when: '2025 – Now', title: 'Frontend Developer', place: 'Placeholder Studio', detail: 'What you built, who it helped, and one measurable result.' },

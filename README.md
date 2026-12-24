@@ -11,6 +11,8 @@ npm run build    # output in dist/
 
 ## Make it yours
 - All text, projects, skills and links are in `src/data.js` (currently placeholders).
+- The background words are `shouts` in `src/data.js`.
+- Visitors can switch animation off with the **Motion** button; it starts off if their system asks for reduced motion.
 - Menu names are in `src/sections.js`; colors are at the top of `src/styles.css`.
 - The avatar is `src/components/Silhouette.jsx`.
 - Update `<title>` and the description in `index.html`.

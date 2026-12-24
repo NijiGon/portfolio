@@ -7,11 +7,11 @@ export function About() {
       <Silhouette />
       <div>
         {profile.about.map((p) => (
-          <p key={p} className="panel reveal">{p}</p>
+          <p key={p} className="panel reveal float">{p}</p>
         ))}
         <dl className="facts">
           {profile.facts.map(([k, v]) => (
-            <div key={k} className="reveal">
+            <div key={k} className="reveal float">
               <dt>{k}</dt>
               <dd>{v}</dd>
             </div>
@@ -25,15 +25,12 @@ export function About() {
 export function Skills() {
   return (
     <ul className="skills">
-      {skills.map((s) => (
+      {skills.map((s, i) => (
         <li key={s.name} className="reveal">
-          <span className="skill-name">{s.name}</span>
-          <span className="bar" role="img" aria-label={`${s.level} out of 10`}>
-            {Array.from({ length: 10 }, (_, i) => (
-              i < s.level ? <i key={i} /> : <b key={i} />
-            ))}
+          <span className={`float chip c${i % 3}${s.core ? ' core' : ''}`} style={{ '--tilt': `${((i * 37) % 17) - 8}deg` }}>
+            {s.name}
+            {s.core && <span className="sr-only"> (core skill)</span>}
           </span>
-          <span className="rank" aria-hidden="true">{s.level}</span>
         </li>
       ))}
     </ul>
@@ -44,7 +41,7 @@ export function Projects() {
   return (
     <ul className="projects">
       {projects.map((p) => (
-        <li key={p.name} className="reveal">
+        <li key={p.name} className="reveal float">
           <a href={p.link} target="_blank" rel="noreferrer">
             <span className="stamp" title="Difficulty rank">{p.rank}</span>
             <h2>{p.name}</h2>
@@ -65,7 +62,7 @@ export function Experience() {
     <ol className="timeline">
       {experience.map((e) => (
         <li key={e.title + e.when} className="reveal">
-          <span className="when">{e.when}</span>
+          <span className="when float">{e.when}</span>
           <div className="panel">
             <h2>{e.title}</h2>
             <h3>{e.place}</h3>
@@ -79,7 +76,7 @@ export function Experience() {
 
 export function Contact() {
   return (
-    <div className="card reveal">
+    <div className="card reveal float">
       <h2>To whom it may concern</h2>
       <p>If you have a project that deserves some style, send word. I will take your request.</p>
       <ul>
