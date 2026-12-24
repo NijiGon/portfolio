@@ -7,7 +7,7 @@ import { gsap, useGSAP, still } from '../gsap.js'
 
 // Where the focal point sits, as fractions of the screen: [wide screens, tall screens]
 const places = {
-  menu: [[0.74, 0.46], [0.7, 0.74]],
+  menu: [[0.74, 0.46], [0.5, 0.4]],
   about: [[0.2, 0.56], [0.5, 0.36]],
   skills: [[0.5, 0.44], [0.5, 0.46]],
   projects: [[0.82, 0.5], [0.8, 0.5]],

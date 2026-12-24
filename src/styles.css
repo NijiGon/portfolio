@@ -10,15 +10,16 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-html { scrollbar-gutter: stable; }
-body { background: var(--black); color: var(--white); font: 500 1.25rem/1.35 'Barlow Condensed', sans-serif; overflow-x: hidden; }
+/* clip, on both: content sliding in from off-screen must never widen the page (phones zoom out to fit it) */
+html { scrollbar-gutter: stable; overflow-x: clip; }
+body { background: var(--black); color: var(--white); font: 500 1.25rem/1.35 'Barlow Condensed', sans-serif; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
 h1:focus { outline: none; }
 h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.15; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .backdrop { position: fixed; inset: 0; z-index: -1; background: var(--black); }
-.app { min-height: 100svh; }
+.app { position: relative; min-height: 100svh; overflow-x: clip; }
 .stage { position: relative; }
 
 /* Background: focal star, black wedge, one band */
@@ -75,7 +76,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .panel, .facts div, .chip, .projects a, .when, .phone, .screen-nav a { background: var(--black); color: var(--white); border: var(--edge); box-shadow: var(--drop); }
 
 .screen-nav { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; }
-.screen-nav a { font: 400 1.3rem var(--display); text-transform: uppercase; padding: .3rem 1.25rem; rotate: var(--tilt); }
+.screen-nav a { white-space: nowrap; font: 400 1.3rem var(--display); text-transform: uppercase; padding: .3rem 1.25rem; rotate: var(--tilt); }
 .screen-nav a:hover { background: var(--white); color: var(--black); }
 
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; align-items: start; }
@@ -140,17 +141,74 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 /* Give the larger moving things their own GPU layer. Too many layers cost more than they save. */
 .title, .label, .tape > div, .silhouette, .wedge, .letter, .float, .hero-role, .menu li { will-change: transform; }
 
+/* Small screens, upright or sideways: the date and Motion button form a top bar that scrolls
+   away with the page, so nothing floats over the content. */
+@media (max-width: 700px), (max-height: 500px) {
+  .date { position: absolute; top: .6rem; left: 1rem; right: auto; width: auto; height: auto; -webkit-text-stroke-width: 5px; }
+  .date > div { display: flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
+  .date span[class], .date .sky { position: static; font-size: 1.1rem; }
+  .date .month { margin-right: -.45rem; }
+  .date .month::after { content: '/'; }
+  .date .day::before { display: none; }
+  .date .sky { width: 1.2rem; align-self: center; }
+  .prompts { position: absolute; top: .45rem; right: .75rem; bottom: auto; }
+  .key, .tape { display: none; }
+  .motion { font-size: .9rem; box-shadow: 3px 3px 0 var(--red); }
+  .menu-screen { padding: 3.4rem 1.25rem 1.25rem; gap: .75rem; }
+  .screen { padding: 3.6rem 1.25rem 2rem; }
+}
+
 @media (max-width: 700px) {
-  .menu-screen > .silhouette { left: 68%; opacity: .3; width: 80vw; }
-  .wedge { width: 100vw; clip-path: polygon(0 0, 100% 0, 100% 70%, 0 78%); }
-  .wedge::after { clip-path: polygon(100% calc(70% - 10px), 100% 70%, 0 78%, 0 calc(78% - 10px)); }
-  .label { font-size: 2.1rem; }
-  .menu li { margin-left: calc(var(--i) * .35rem); }
-  .plain { font-size: 1rem; }
+  /* Menu reads top to bottom: name, avatar, commands, tagline. The avatar takes whatever room is left. */
+  .menu-screen { justify-content: flex-start; }
+  .menu-screen > header { order: 0; }
+  .menu-screen > .silhouette { order: 1; position: static; translate: none; flex: 1 1 0; min-height: 90px; width: 100%; }
+  .menu-screen > .silhouette svg { height: 100%; }
+  .menu-screen > nav { order: 2; }
+  .menu-screen > .hint { order: 3; font-size: 1.05rem; }
+  .hero-name { font-size: clamp(2.1rem, 12vw, 3.4rem); }
+  .hero-role { font-size: 1.15rem; }
+  .label { font-size: clamp(1.7rem, 8.6vw, 2.5rem); }
+  .menu li { margin-left: calc(var(--i) * .3rem); }
+  .menu a { gap: .6rem; min-height: 2.75rem; }
+  .plain { font-size: .95rem; }
+  .wedge { width: 100%; clip-path: polygon(0 66%, 100% 58%, 100% 100%, 0 100%); }
+  .wedge::after { clip-path: polygon(0 66%, 100% 58%, 100% calc(58% + 10px), 0 calc(66% + 10px)); }
   .about, .timeline li { grid-template-columns: 1fr; }
-  .about .silhouette { max-width: 220px; }
-  .when { justify-self: start; margin: 0 0 .75rem; }
-  .menu-screen > .silhouette { z-index: 0; }
-  .date { scale: .65; transform-origin: top right; right: .25rem; }
-  .key { display: none; }
+  .about .silhouette { max-width: 220px; justify-self: center; }
+  .timeline li { gap: .75rem; }
+  .when { justify-self: start; margin-top: 0; }
+  .skills { gap: 1.5rem 1.25rem; }
+  .phone { padding: .9rem .9rem 1.25rem; }
+  .message { gap: .6rem; }
+  .face { width: 2.6rem; }
+  .message p { padding: .55rem .8rem; font-size: 1.15rem; }
+  .message a { display: block; }
+}
+
+/* Sideways phones: very little height */
+@media (max-height: 500px) and (min-width: 701px) {
+  .menu-screen { justify-content: center; min-height: 100svh; padding-block: 3rem .75rem; }
+  .hero-name { font-size: 2rem; max-width: none; }
+  .hero-name { rotate: -2deg; }
+  .hero-role { font-size: 1rem; margin-top: .9rem; }
+  .label { font-size: min(8.5vh, 2rem); }
+  .plain { font-size: .9rem; }
+  .menu-screen > .silhouette { width: min(30vw, 74vh); }
+  .hint { display: none; }
+  .screen h1 { font-size: 2.6rem; }
+}
+
+/* Very narrow: keep the date clear of the Motion button */
+@media (max-width: 360px) {
+  .date { left: .6rem; }
+  .date > div { gap: .3rem; }
+  .date span[class] { font-size: .95rem; }
+  .motion { font-size: .8rem; padding-inline: .4rem; }
+  .prompts { right: .4rem; }
+}
+
+/* Short upright phones: give the avatar the tagline's room */
+@media (max-width: 700px) and (max-height: 620px) {
+  .menu-screen > .hint { display: none; }
 }

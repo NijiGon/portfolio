@@ -20,7 +20,10 @@ export default function Chaos({ screen }) {
   // The black wedge is a fixture too: wide behind the menu, drawn back on the other screens.
   useGSAP(
     () => {
-      gsap.to('.wedge', { xPercent: screen === 'menu' ? 0 : -30, duration: still ? 0 : 0.8, ease: 'power3.inOut', overwrite: true })
+      // On tall screens the wedge sits along the bottom, so it draws down instead of sideways.
+      const away = screen === 'menu' ? 0 : 1
+      const tall = window.innerHeight > window.innerWidth
+      gsap.to('.wedge', { xPercent: tall ? 0 : -30 * away, yPercent: tall ? 14 * away : 0, duration: still ? 0 : 0.8, ease: 'power3.inOut', overwrite: true })
     },
     { dependencies: [screen], scope: root },
   )
