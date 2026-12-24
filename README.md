@@ -1,1 +1,20 @@
 # portfolio
+
+A game-menu style portfolio built with React, GSAP and Vite. The art and lettering are original.
+
+## Run
+```bash
+npm install
+npm run dev      # local preview
+npm run build    # output in dist/
+```
+
+## Make it yours
+- All text, projects, skills and links are in `src/data.js` (currently placeholders).
+- Menu names are in `src/sections.js`; colors are at the top of `src/styles.css`.
+- The avatar is `src/components/Silhouette.jsx`.
+- Update `<title>` and the description in `index.html`.
+
+## Deploy to GitHub Pages
+1. In the repo: Settings → Pages → Source: **GitHub Actions**.
+2. Merge to `main`. `.github/workflows/deploy.yml` builds and publishes the site.
