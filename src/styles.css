@@ -61,8 +61,9 @@ h1:focus { outline: none; }
 .menu a.active { color: var(--black); }
 .menu a.active .slash { visibility: visible; }
 .menu a.active .label { text-shadow: 3px 3px 0 var(--red); }
-.silhouette { display: block; width: 100%; overflow: visible; }
-.about .silhouette { overflow: hidden; }
+.silhouette { display: block; width: 100%; }
+.silhouette svg { display: block; width: 100%; overflow: visible; }
+.about .silhouette svg { overflow: hidden; }
 .shadow { display: none; }
 .menu-screen > .silhouette .shadow { display: inline; }
 .menu-screen > .silhouette {
@@ -169,7 +170,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 }
 
 /* Give the larger moving things their own GPU layer. Too many layers cost more than they save. */
-.title, .label, .depth, .tape > div, .silhouette, .star { will-change: transform; }
+.title, .label, .depth, .tape > div, .silhouette, .star, .letter, .float, .hero-role, .menu li { will-change: transform; }
 
 html { scrollbar-gutter: stable; }
 .title { display: inline-block; }

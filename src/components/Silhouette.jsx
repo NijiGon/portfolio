@@ -1,7 +1,8 @@
 // Original masked figure. Swap for <img src="..."> to use a photo.
 export default function Silhouette() {
   return (
-    <svg className="silhouette" viewBox="0 0 300 380" aria-hidden="true">
+    <div className="silhouette" aria-hidden="true">
+    <svg viewBox="0 0 300 380">
       <g className="figure">
       <path className="shadow" fill="#000" d="M134 8 236 66 256 190 228 232 284 380H-16l56-148-28-42L32 66Z" />
       <path fill="#fff" d="M150 8 252 66 272 190 244 232 300 380H0l56-148-28-42L48 66Z" />
@@ -11,5 +12,6 @@ export default function Silhouette() {
       <path fill="#e5001f" d="m114 250 36 26 36-26-12 62-24 68-24-68Z" />
       </g>
     </svg>
+    </div>
   )
 }
