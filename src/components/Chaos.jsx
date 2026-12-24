@@ -16,14 +16,18 @@ function Tape({ className }) {
 
 export default function Chaos({ screen }) {
   const root = useRef(null)
+  const placed = useRef(false)
 
   // The black wedge is a fixture too: wide behind the menu, drawn back on the other screens.
   useGSAP(
     () => {
-      // On tall screens the wedge sits along the bottom, so it draws down instead of sideways.
-      const away = screen === 'menu' ? 0 : 1
-      const tall = window.innerHeight > window.innerWidth
-      gsap.to('.wedge', { xPercent: tall ? 0 : -30 * away, yPercent: tall ? 14 * away : 0, duration: still ? 0 : 0.8, ease: 'power3.inOut', overwrite: true })
+      const away = screen !== 'menu'
+      // On narrow screens the wedge is only the menu's backing, so it leaves the page entirely.
+      const move = window.matchMedia('(max-width: 700px)').matches ? { xPercent: 0, yPercent: away ? 50 : 0 } : { xPercent: away ? -30 : 0, yPercent: 0 }
+      // No slide on first load: it simply starts where it belongs.
+      const first = !placed.current
+      placed.current = true
+      gsap.to('.wedge', { ...move, duration: still || first ? 0 : 0.8, ease: 'power3.inOut', overwrite: true })
     },
     { dependencies: [screen], scope: root },
   )

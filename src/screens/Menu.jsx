@@ -18,6 +18,8 @@ export default function Menu({ initial, morph }) {
       if (landing) {
         arrive(landing, morph.rect, -5)
         gsap.from(landing.parentElement.querySelectorAll('.plain, .slash'), { opacity: 0, delay: 0.45, duration: 0.25 })
+        // The selected label is black; keep it white while it crosses the dark background.
+        gsap.from(landing.querySelectorAll('.cut'), { color: '#fff', delay: 0.5, duration: 0.2 })
       }
       const others = gsap.utils.toArray('.menu li').filter((li) => !li.contains(landing))
       gsap

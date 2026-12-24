@@ -4,7 +4,9 @@ import Silhouette from '../components/Silhouette.jsx'
 export function About() {
   return (
     <div className="about">
-      <Silhouette />
+      <div className="portrait reveal">
+        <Silhouette />
+      </div>
       <div>
         {profile.about.map((p) => (
           <div key={p} className="dialogue reveal float">
@@ -91,19 +93,19 @@ function Face() {
 // A phone chat, the way the game delivers messages.
 export function Contact() {
   return (
-    <div className="phone">
+    <div className="phone reveal">
       <h2 className="phone-title">IM</h2>
       <ul>
-        <li className="message reveal">
+        <li className="message">
           <Face />
           <p>Got something that needs doing?</p>
         </li>
-        <li className="message reveal">
+        <li className="message">
           <Face />
           <p>Find me here.</p>
         </li>
         {contacts.map((c) => (
-          <li key={c.label} className="message reveal">
+          <li key={c.label} className="message">
             <Face />
             <p>
               {c.label}:{' '}
