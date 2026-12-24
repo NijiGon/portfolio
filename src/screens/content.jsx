@@ -49,7 +49,7 @@ export function Projects() {
             <ul className="tags">
               {p.tech.map((t) => <li key={t}>{t}</li>)}
             </ul>
-            <span className="go">Open project ►</span>
+            {p.link && <span className="go">Open project ►</span>}
           </a>
         </li>
       ))}
@@ -65,7 +65,7 @@ export function Experience() {
           <span className="when float">{e.when}</span>
           <div className="panel">
             <h2>{e.title}</h2>
-            <h3>{e.place}</h3>
+            {e.place && <h3>{e.place}</h3>}
             <p>{e.detail}</p>
           </div>
         </li>
@@ -78,7 +78,7 @@ export function Contact() {
   return (
     <div className="card reveal float">
       <h2>To whom it may concern</h2>
-      <p>If you have a project that deserves some style, send word. I will take your request.</p>
+      <p>Got something that needs doing? Find me here.</p>
       <ul>
         {contacts.map((c) => (
           <li key={c.label}>

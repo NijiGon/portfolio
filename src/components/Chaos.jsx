@@ -28,7 +28,6 @@ export default function Chaos() {
   useGSAP(
     (context, contextSafe) => {
       if (still) return
-      gsap.to('.burst', { rotation: 360, duration: 45, ease: 'none', repeat: -1 })
       gsap.fromTo('.tape.top > div', { xPercent: 0 }, { xPercent: -100, duration: 22, ease: 'none', repeat: -1 })
       gsap.fromTo('.tape.bottom > div', { xPercent: -100 }, { xPercent: 0, duration: 18, ease: 'none', repeat: -1 })
 

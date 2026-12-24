@@ -4,9 +4,9 @@ import { profile } from '../data.js'
 import { sections } from '../sections.js'
 import Ransom from '../components/Ransom.jsx'
 import Silhouette from '../components/Silhouette.jsx'
-import { jitter, idleFigure } from '../motion.js'
+import { jitter, idleFigure, arrive } from '../motion.js'
 
-export default function Menu({ initial }) {
+export default function Menu({ initial, morph }) {
   const root = useRef(null)
   const links = useRef([])
   const [active, setActive] = useState(() => Math.max(0, sections.findIndex((s) => s.id === initial)))
@@ -14,16 +14,22 @@ export default function Menu({ initial }) {
   useGSAP(
     () => {
       if (still) return
+      const landing = morph && root.current.querySelector(`[data-morph="${morph.id}"]`)
+      if (landing) {
+        arrive(landing, morph.rect, -5)
+        gsap.from(landing.parentElement.querySelectorAll('.plain, .slash'), { opacity: 0, delay: 0.45, duration: 0.25 })
+      }
+      const others = gsap.utils.toArray('.menu li').filter((li) => !li.contains(landing))
       gsap
-        .timeline({ delay: 0.15 })
+        .timeline({ delay: 0.05 })
         .from('.hero-name .letter', { scale: 3, opacity: 0, duration: 0.3, ease: 'back.out(2)', stagger: 0.03 })
         .from('.hero-role', { xPercent: -120, duration: 0.3, ease: 'power4.out' }, '-=0.15')
-        .from('.menu li', { x: -400, opacity: 0, duration: 0.4, ease: 'back.out(1.6)', stagger: 0.06 }, '-=0.2')
+        .from(others, { x: -400, opacity: 0, duration: 0.4, ease: 'back.out(1.6)', stagger: 0.06 }, '-=0.2')
         .from('.silhouette', { yPercent: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.2)
       gsap.to('.star', { rotation: 360, duration: 12, ease: 'none', repeat: -1 })
       jitter('.hero-name .letter')
       gsap.to('.menu li', { x: 14, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.12, delay: 1 })
-      gsap.to('.hero-role', { rotation: 3, scale: 1.05, duration: 0.6, ease: 'steps(3)', yoyo: true, repeat: -1, delay: 1 })
+      gsap.to('.hero-role', { rotation: 3, scale: 1.05, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1 })
       idleFigure()
     },
     { scope: root },
@@ -54,7 +60,7 @@ export default function Menu({ initial }) {
         <h1 className="hero-name">
           <Ransom text={profile.name} />
         </h1>
-        <p className="hero-role">{profile.role} · LV {profile.level}</p>
+        <p className="hero-role">{profile.role}</p>
       </header>
 
       <nav aria-label="Main menu">
@@ -69,7 +75,7 @@ export default function Menu({ initial }) {
                 onFocus={() => setActive(i)}
               >
                 <span className="slash" aria-hidden="true" />
-                <span className="label">{s.label}</span>
+                <span className="label" data-morph={s.id}>{s.label}</span>
                 <span className="plain">{s.plain}</span>
               </a>
             </li>

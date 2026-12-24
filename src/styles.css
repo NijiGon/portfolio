@@ -26,16 +26,6 @@ h1:focus { outline: none; }
 }
 .app { min-height: 100svh; }
 
-.wipe { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
-.wipe i {
-  position: absolute; top: 0; bottom: 0; left: -20%; width: 140%;
-  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-  background: var(--red); transform: none;
-  visibility: hidden;
-}
-.wipe i:nth-child(2) { background: var(--white); }
-.wipe i:nth-child(3) { background: var(--black); }
-
 .ransom .word { display: inline-block; margin-right: .3em; white-space: nowrap; }
 .letter {
   display: inline-block; font: 400 1em/1.05 var(--display);
@@ -71,9 +61,12 @@ h1:focus { outline: none; }
 .menu a.active { color: var(--black); }
 .menu a.active .slash { visibility: visible; }
 .menu a.active .label { text-shadow: 3px 3px 0 var(--red); }
-.silhouette { display: block; width: 100%; }
+.silhouette { display: block; width: 100%; overflow: visible; }
+.about .silhouette { overflow: hidden; }
+.shadow { display: none; }
+.menu-screen > .silhouette .shadow { display: inline; }
 .menu-screen > .silhouette {
-  position: absolute; right: 4vw; bottom: 0; width: min(36vw, 520px); filter: drop-shadow(-16px 0 0 var(--black));
+  position: absolute; right: 4vw; bottom: 0; width: min(36vw, 520px);
 }
 .star-shape, .star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 .star { position: absolute; right: -8vw; top: -12vw; width: 55vw; aspect-ratio: 1; background: #0b0b0b2e; }
@@ -168,12 +161,17 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .tape div { display: inline-flex; }
 .tape span { padding-right: 1.5rem; }
 .spark { position: fixed; z-index: 20; width: 22px; height: 22px; margin: -11px; pointer-events: none; background: var(--white); }
-.wipe-star, .wipe-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
-.wipe-star { width: 110vmin; aspect-ratio: 1; background: var(--red); scale: 0; }
-.wipe-title { font: 400 clamp(3.5rem, 15vw, 12rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; color: var(--white); text-shadow: 7px 7px 0 var(--black); opacity: 0; }
 .stage { position: relative; }
 .motion {
   position: fixed; z-index: 15; top: .75rem; right: .75rem; cursor: pointer;
   font: 400 1rem var(--display); text-transform: uppercase; padding: .25rem .75rem;
   background: var(--black); color: var(--white); border: 2px solid var(--white); rotate: 3deg;
 }
+
+/* Give the larger moving things their own GPU layer. Too many layers cost more than they save. */
+.title, .label, .depth, .tape > div, .silhouette, .star { will-change: transform; }
+
+html { scrollbar-gutter: stable; }
+.title { display: inline-block; }
+.label { display: inline-block; }
+.screen h1 { position: relative; z-index: 5; }

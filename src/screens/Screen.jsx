@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { sections } from '../sections.js'
 import Ransom from '../components/Ransom.jsx'
-import { jitter, idleFigure } from '../motion.js'
+import { jitter, idleFigure, arrive } from '../motion.js'
 import { About, Skills, Projects, Experience, Contact } from './content.jsx'
 
 const bodies = { about: About, skills: Skills, projects: Projects, experience: Experience, contact: Contact }
 
-export default function Screen({ id }) {
+export default function Screen({ id, morph }) {
   const root = useRef(null)
   const heading = useRef(null)
   const index = sections.findIndex((s) => s.id === id)
@@ -20,10 +20,11 @@ export default function Screen({ id }) {
   useGSAP(
     () => {
       if (still) return
-      gsap
-        .timeline({ delay: 0.25 })
-        .from('h1 .letter', { y: -80, opacity: 0, duration: 0.3, ease: 'back.out(3)', stagger: 0.035 })
-        .from('.subtitle', { x: -60, opacity: 0, duration: 0.25 }, '-=0.2')
+      const travelling = morph?.id === id
+      if (travelling) arrive(root.current.querySelector('.title'), morph.rect)
+      const tl = gsap.timeline({ delay: 0.05 })
+      if (!travelling) tl.from('h1 .letter', { y: -80, opacity: 0, duration: 0.3, ease: 'back.out(3)', stagger: 0.035 })
+      tl.from('.subtitle', { x: -60, opacity: 0, duration: 0.25 }, travelling ? 0.3 : '-=0.2')
         .from('.reveal', {
           x: (i) => (i % 2 ? 500 : -500),
           opacity: 0,
@@ -32,6 +33,7 @@ export default function Screen({ id }) {
           ease: 'back.out(1.4)',
           stagger: { amount: 0.45 },
         }, '-=0.15')
+        .from('.screen-nav a', { y: 60, opacity: 0, duration: 0.35, ease: 'power3.out', stagger: 0.06 }, '-=0.35')
 
       jitter('h1 .letter')
       // Everything keeps breathing after it lands. Uses y and rotation so it never fights the entrance.
@@ -58,14 +60,16 @@ export default function Screen({ id }) {
     <main ref={root} className="screen">
       <header>
         <h1 ref={heading} tabIndex={-1}>
-          <Ransom text={section.label} />
+          <span className="title" data-morph={id}>
+            <Ransom text={section.label} />
+          </span>
         </h1>
         <p className="subtitle">{section.plain}</p>
       </header>
       <Body />
       <nav className="screen-nav" aria-label="Screen">
         <a href="#/">◄ Menu</a>
-        <a href={`#/${next.id}`}>{next.plain} ►</a>
+        <a href={`#/${next.id}`} data-morph={next.id}>{next.plain} ►</a>
       </nav>
     </main>
   )
