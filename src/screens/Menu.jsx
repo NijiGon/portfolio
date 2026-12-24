@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { profile } from '../data.js'
 import { sections } from '../sections.js'
+import { cut } from '../components/Cut.jsx'
 import Ransom from '../components/Ransom.jsx'
 import Silhouette from '../components/Silhouette.jsx'
 import { jitter, idleFigure, arrive } from '../motion.js'
@@ -78,9 +79,15 @@ export default function Menu({ initial, morph }) {
                 <span className="label" data-morph={s.id}>
                   <span className="sr-only">{s.label}</span>
                   <span aria-hidden="true">
-                    {[...s.label].map((c, n) => (
-                      <span key={n} className={`cut k${(n * 5 + i * 3) % 7}`}>{c === ' ' ? '\u00a0' : c}</span>
-                    ))}
+                    {[...s.label].map((c, n) => {
+                      if (c === ' ') return <span key={n} className="gap" />
+                      const look = cut(c, n, i)
+                      return (
+                        <span key={n} className={`cut ${look.face}`} style={{ rotate: `${look.tilt}deg` }}>
+                          {look.text}
+                        </span>
+                      )
+                    })}
                   </span>
                 </span>
                 <span className="plain">{s.plain}</span>

@@ -6,13 +6,15 @@
   --tilt: -4deg;
   --edge: 3px solid var(--white);
   --drop: 8px 8px 0 var(--red);
-  --display: 'Anton', Impact, sans-serif;
+  --display: 'P5Hatty', 'Anton', Impact, sans-serif;
 }
+/* Fan-made game lettering, used everywhere. See src/fonts/README.md. */
+@font-face { font-family: 'P5Hatty'; src: url('./fonts/p5hatty.woff2') format('woff2'); font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 /* clip, on both: content sliding in from off-screen must never widen the page (phones zoom out to fit it) */
 html { scrollbar-gutter: stable; overflow-x: clip; }
-body { background: var(--black); color: var(--white); font: 500 1.25rem/1.35 'Barlow Condensed', sans-serif; overflow-x: clip; }
+body { background: var(--black); color: var(--white); font: 700 1.3rem/1.4 'Arsenal', 'Optima', sans-serif; font-synthesis: none; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
 h1:focus { outline: none; }
@@ -36,9 +38,20 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 /* Cut-out lettering */
 .title { display: inline-block; }
 .ransom .word { display: inline-block; margin-right: .3em; white-space: nowrap; }
-.letter { display: inline-block; font: 400 1em/1.05 var(--display); padding: 0 .08em; margin: 0 .02em; text-transform: uppercase; background: var(--white); color: var(--black); }
-.letter.v1 { background: var(--black); color: var(--white); box-shadow: 0 0 0 2px var(--white); }
-.letter.v2 { background: var(--red); color: var(--white); box-shadow: 0 0 0 2px var(--black); font-size: 1.12em; }
+/* Straight-edged blocks, packed tight. Each is only slightly out of square. */
+.letter { display: inline-block; line-height: 1; padding: .08em .12em .06em; margin: 0 -.02em; min-width: .72em; text-align: center; }
+.letter.v0 { background: var(--black); color: var(--white); box-shadow: 0 0 0 .05em var(--white); }
+.letter.v1 { background: var(--white); color: var(--black); box-shadow: 0 0 0 .05em var(--black); }
+.letter.v2 { background: var(--red); color: var(--white); box-shadow: 0 0 0 .05em var(--black); position: relative; z-index: 1; }
+.letter.b0 { clip-path: polygon(-6% -2%, 106% -6%, 103% 104%, -4% 100%); }
+.letter.b1 { clip-path: polygon(-3% -6%, 104% 0, 106% 100%, -6% 106%); }
+.letter.b2 { clip-path: polygon(-6% -6%, 101% -3%, 106% 106%, 0 101%); }
+.letter.b3 { clip-path: polygon(0 -4%, 106% -6%, 100% 106%, -6% 102%); }
+/* The mixed faces: Times, a Clarendon-like slab, a Futura-like geometric and the game lettering */
+.f0 { font-family: 'Tinos', 'Times New Roman', serif; font-weight: 700; }
+.f1 { font-family: 'Alfa Slab One', var(--display); font-weight: 400; }
+.f2 { font-family: 'Jost', Futura, sans-serif; font-weight: 900; }
+.f3 { font-family: var(--display); font-weight: 400; }
 
 /* Menu */
 .menu-screen { min-height: 100svh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1rem, 3vh, 3rem) clamp(1.25rem, 4vw, 3rem) 1rem; }
@@ -48,23 +61,19 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .menu li { margin-left: calc(var(--i) * clamp(.4rem, 2vw, 2rem)); rotate: var(--tilt); }
 .menu a { position: relative; display: inline-flex; align-items: center; gap: .9rem; padding: 0 1.5rem 0 .75rem; text-transform: uppercase; }
 .label { display: inline-block; white-space: nowrap; font: 400 clamp(2.2rem, 6.6vh, 4.8rem)/1.14 var(--display); }
-.cut { display: inline-block; margin-inline: .025em; }
-.cut.k1 { font-size: .84em; rotate: 5deg; }
-.cut.k2 { font-size: 1.14em; rotate: -4deg; }
-.cut.k4 { rotate: -3deg; }
-.cut.k5 { font-size: 1.06em; rotate: 3deg; }
-.cut.k6 { font-size: .84em; rotate: -5deg; }
-.plain { font-size: 1.05rem; font-weight: 700; background: var(--black); color: var(--white); padding: 0 .5rem; }
+.cut { display: inline-block; margin-inline: -.01em; line-height: 1; text-transform: none; -webkit-text-stroke: .16em var(--black); paint-order: stroke fill; }
+.gap { display: inline-block; width: .3em; }
+.plain { font-size: 1.05rem; background: var(--black); color: var(--white); padding: 0 .5rem; }
 .slash { position: absolute; inset: 6% -1rem 6% -1.2rem; z-index: -1; transform-origin: left; visibility: hidden; background: var(--white); clip-path: polygon(0 14%, 100% 0, 95% 100%, 2% 86%); filter: drop-shadow(8px 8px 0 var(--red)); }
 .menu a.active { color: var(--black); }
 .menu a.active .slash { visibility: visible; }
-.menu a.active .cut { margin-inline: .06em; }
+.menu a.active .cut { -webkit-text-stroke: 0; margin-inline: .02em; }
 .silhouette { display: block; width: 100%; }
 .silhouette svg { display: block; width: 100%; overflow: visible; }
 .shadow { display: none; }
 .menu-screen > .silhouette { position: absolute; left: 74%; translate: -50% 0; bottom: 0; width: min(34vw, 500px, 74vh); }
 .menu-screen > .silhouette .shadow { display: inline; }
-.hint { position: relative; z-index: 2; align-self: flex-start; font-weight: 700; background: var(--black); border: var(--edge); box-shadow: var(--drop); padding: .3rem 1rem; rotate: var(--tilt); }
+.hint { position: relative; z-index: 2; align-self: flex-start; background: var(--black); border: var(--edge); box-shadow: var(--drop); padding: .3rem 1rem; rotate: var(--tilt); }
 
 /* Section screens */
 .screen { max-width: 1100px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) 4.5rem; min-height: 100svh; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -85,7 +94,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .about .silhouette svg { overflow: hidden; }
 .facts { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .facts div { padding: .4rem 1.25rem; rotate: var(--tilt); }
-.facts dt { color: var(--red); font-weight: 700; text-transform: uppercase; }
+.facts dt { color: var(--red); text-transform: uppercase; }
 .facts dd { font: 400 1.4rem var(--display); }
 
 .dialogue { position: relative; margin: 1.2rem 0 1.6rem; padding: 1.2rem 2rem 1rem 2.4rem; isolation: isolate; }
@@ -106,8 +115,8 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .projects h2 { font-size: 1.9rem; padding-right: 3.5rem; }
 .stamp { position: absolute; top: -.9rem; right: -.6rem; width: 3.6rem; aspect-ratio: 1; display: grid; place-items: center; background: var(--red); border: var(--edge); font: 400 2rem var(--display); }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-.tags li { background: var(--red); color: var(--white); padding: 0 .6rem; font-weight: 700; }
-.go { margin-top: auto; font-weight: 700; text-transform: uppercase; }
+.tags li { background: var(--red); color: var(--white); padding: 0 .6rem; }
+.go { margin-top: auto; text-transform: uppercase; }
 
 .timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: start; }
 .when { font: 400 1.3rem var(--display); padding: .25rem .75rem; rotate: var(--tilt); text-align: center; margin-top: 1rem; }
@@ -119,7 +128,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .phone-title { font-size: 2.6rem; width: max-content; padding: 0 .75rem; background: var(--red); border: var(--edge); }
 .message { display: flex; align-items: center; gap: .9rem; margin-top: 1.1rem; }
 .face { width: 3.4rem; flex: none; }
-.message p { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--white); color: var(--black); padding: .6rem 1.2rem; clip-path: polygon(0 0, 100% 6%, 97% 100%, 2% 92%); font-weight: 700; }
+.message p { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--white); color: var(--black); padding: .6rem 1.2rem; clip-path: polygon(0 0, 100% 6%, 97% 100%, 2% 92%); }
 .message a { text-decoration: underline; }
 .message a:hover { background: var(--red); color: var(--white); }
 
@@ -212,4 +221,25 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 /* Short upright phones: give the avatar the tagline's room */
 @media (max-width: 700px) and (max-height: 620px) {
   .menu-screen > .hint { display: none; }
+}
+
+/* The game lettering is wider than the fallback: tighten the narrowest phones */
+@media (max-width: 360px) {
+  .label { font-size: 1.55rem; }
+  .menu a { gap: .4rem; }
+  .plain { font-size: .8rem; padding-inline: .3rem; }
+  .screen-nav a { font-size: 1.05rem; padding-inline: .7rem; }
+  .date span[class] { font-size: .85rem; }
+}
+
+/* Room for the oversized, uneven letters */
+.ransom .word { margin-block: .06em; }
+.hero-role { margin-top: 1.6rem; }
+.screen .subtitle { margin-top: 1.3rem; }
+@media (max-width: 700px), (max-height: 500px) {
+  .menu-screen { padding-top: 4.1rem; }
+  .screen { padding-top: 4.3rem; }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  .hero-role { margin-top: 1.1rem; }
 }

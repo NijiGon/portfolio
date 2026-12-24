@@ -1,8 +1,8 @@
-// Cut-out "ransom note" lettering. Screen readers get the plain word.
-const tilts = [-7, 4, -3, 6, -5, 2, 8, -4]
+import { cut } from './Cut.jsx'
 
+// Each letter on its own straight-edged block, mostly black and white with a rare red one.
+// Screen readers get the plain word.
 export default function Ransom({ text }) {
-  let i = 0
   return (
     <span className="ransom">
       <span className="sr-only">{text}</span>
@@ -10,10 +10,12 @@ export default function Ransom({ text }) {
         {text.split(' ').map((word, w) => (
           <span className="word" key={w}>
             {[...word].map((char, c) => {
-              const n = i++
+              const look = cut(char, c, w)
+              // One red block near the middle of each word; the others alternate.
+              const colour = c === Math.min(2, word.length - 1) ? 'v2' : `v${(c + w) % 2}`
               return (
-                <span key={c} className={`letter v${(n * 7 + w) % 3}`} style={{ rotate: `${tilts[n % tilts.length]}deg` }}>
-                  {char}
+                <span key={c} className={`letter ${colour} ${look.face} b${(c * 3 + w) % 4}`} style={{ rotate: `${look.tilt}deg` }}>
+                  {look.text}
                 </span>
               )
             })}

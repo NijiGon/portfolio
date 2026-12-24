@@ -4,8 +4,8 @@ import { gsap } from './gsap.js'
 export function jitter(selector) {
   gsap.utils.toArray(selector).forEach((letter) => {
     gsap.to(letter, {
-      yPercent: gsap.utils.random(-9, 9),
-      skewX: gsap.utils.random(-9, 9),
+      yPercent: gsap.utils.random(-3, 3),
+      skewX: gsap.utils.random(-3, 3),
       duration: gsap.utils.random(0.2, 0.45),
       delay: 1.2,
       ease: 'sine.inOut',
