@@ -7,7 +7,10 @@ export function About() {
       <Silhouette />
       <div>
         {profile.about.map((p) => (
-          <p key={p} className="panel reveal float">{p}</p>
+          <div key={p} className="dialogue reveal float">
+            <span className="speaker">{profile.name.split(' ')[0]}</span>
+            <p>{p}</p>
+          </div>
         ))}
         <dl className="facts">
           {profile.facts.map(([k, v]) => (
@@ -74,16 +77,38 @@ export function Experience() {
   )
 }
 
+// The masked face used as a chat icon.
+function Face() {
+  return (
+    <svg className="face" viewBox="0 0 60 60" aria-hidden="true">
+      <path fill="#f7941d" d="M8 2h52l-8 56H0Z" />
+      <path fill="#0b0b0b" d="M30 6 48 16l3 26-10 18H18L9 42l3-26Z" />
+      <path fill="#fff" d="m13 26 14 2 3 3 3-3 14-2-3 11-9 1-5-3-5 3-9-1Z" />
+    </svg>
+  )
+}
+
+// A phone chat, the way the game delivers messages.
 export function Contact() {
   return (
-    <div className="card reveal float">
-      <h2>To whom it may concern</h2>
-      <p>Got something that needs doing? Find me here.</p>
+    <div className="phone">
+      <h2 className="phone-title">IM</h2>
       <ul>
+        <li className="message reveal">
+          <Face />
+          <p>Got something that needs doing?</p>
+        </li>
+        <li className="message reveal">
+          <Face />
+          <p>Find me here.</p>
+        </li>
         {contacts.map((c) => (
-          <li key={c.label}>
-            <span>{c.label}</span>
-            <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{c.value}</a>
+          <li key={c.label} className="message reveal">
+            <Face />
+            <p>
+              {c.label}:{' '}
+              <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{c.value}</a>
+            </p>
           </li>
         ))}
       </ul>

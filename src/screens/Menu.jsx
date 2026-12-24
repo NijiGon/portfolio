@@ -26,7 +26,6 @@ export default function Menu({ initial, morph }) {
         .from('.hero-role', { xPercent: -120, duration: 0.3, ease: 'power4.out' }, '-=0.15')
         .from(others, { x: -400, opacity: 0, duration: 0.4, ease: 'back.out(1.6)', stagger: 0.06 }, '-=0.2')
         .from('.silhouette', { yPercent: 40, opacity: 0, duration: 0.5, ease: 'power3.out' }, 0.2)
-      gsap.to('.star', { rotation: 360, duration: 12, ease: 'none', repeat: -1 })
       jitter('.hero-name .letter')
       gsap.to('.menu li', { x: 14, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.12, delay: 1 })
       gsap.to('.hero-role', { rotation: 3, scale: 1.05, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1 })
@@ -55,7 +54,6 @@ export default function Menu({ initial, morph }) {
 
   return (
     <main ref={root} className="menu-screen" onKeyDown={onKeyDown}>
-      <div className="star" aria-hidden="true" />
       <header>
         <h1 className="hero-name">
           <Ransom text={profile.name} />
@@ -75,7 +73,14 @@ export default function Menu({ initial, morph }) {
                 onFocus={() => setActive(i)}
               >
                 <span className="slash" aria-hidden="true" />
-                <span className="label" data-morph={s.id}>{s.label}</span>
+                <span className="label" data-morph={s.id}>
+                  <span className="sr-only">{s.label}</span>
+                  <span aria-hidden="true">
+                    {[...s.label].map((c, n) => (
+                      <span key={n} className={`cut k${(n * 5 + i * 3) % 7}`}>{c === ' ' ? '\u00a0' : c}</span>
+                    ))}
+                  </span>
+                </span>
                 <span className="plain">{s.plain}</span>
               </a>
             </li>
@@ -84,7 +89,7 @@ export default function Menu({ initial, morph }) {
       </nav>
 
       <Silhouette />
-      <p className="hint">{profile.tagline} <span>↑↓ select · Enter confirm · Esc back</span></p>
+      <p className="hint">{profile.tagline}</p>
     </main>
   )
 }

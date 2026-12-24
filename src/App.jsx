@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap, useGSAP, still, toggleMotion } from './gsap.js'
+import { gsap, useGSAP, still } from './gsap.js'
 import { profile } from './data.js'
 import { sections } from './sections.js'
 import { leave } from './motion.js'
+import { DateStamp, Prompts } from './components/Hud.jsx'
 import Chaos from './components/Chaos.jsx'
 import Menu from './screens/Menu.jsx'
 import Screen from './screens/Screen.jsx'
@@ -89,9 +90,8 @@ export default function App() {
           <Screen key={view.id} id={view.id} morph={view.morph} />
         )}
       </div>
-      <button type="button" className="motion" onClick={toggleMotion}>
-        Motion: {still ? 'off' : 'on'}
-      </button>
+      <DateStamp />
+      <Prompts inMenu={view.id === 'menu'} />
     </div>
   )
 }

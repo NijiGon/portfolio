@@ -1,15 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { shouts } from '../data.js'
-
-const kinds = ['star-shape', 'shard', 'slab', 'ring']
-// Fixed pseudo-random spread, so the layout is the same on every render.
-const bits = Array.from({ length: 30 }, (_, i) => ({
-  kind: kinds[i % kinds.length],
-  left: (i * 61.8) % 100,
-  top: (i * 38.2 + 7) % 100,
-  size: 14 + ((i * 29) % 46),
-}))
+import Stars from './Stars.jsx'
 
 function Tape({ className }) {
   const words = [...shouts, ...shouts].map((w, i) => <span key={i}>{w} ★</span>)
@@ -31,19 +23,30 @@ export default function Chaos() {
       gsap.fromTo('.tape.top > div', { xPercent: 0 }, { xPercent: -100, duration: 22, ease: 'none', repeat: -1 })
       gsap.fromTo('.tape.bottom > div', { xPercent: -100 }, { xPercent: 0, duration: 18, ease: 'none', repeat: -1 })
 
-      gsap.utils.toArray('.bit').forEach((bit) => {
-        gsap.to(bit, {
-          x: 'random(-90, 90)',
-          y: 'random(-120, 120)',
-          rotation: 'random(-360, 360)',
-          scale: 'random(0.5, 1.5)',
-          duration: gsap.utils.random(2, 5),
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          repeatRefresh: false,
-        })
-      })
+      // Neighbours turn opposite ways, each at its own speed.
+      const spins = gsap.utils.toArray('.spin').map((star, i) =>
+        gsap.to(star, { rotation: i % 2 ? 360 : -360, duration: 9 + ((i * 7) % 16), ease: 'none', repeat: -1 }),
+      )
+
+      // Safety net: time the frames once the page has settled. A device that can't keep up
+      // gets still stars, so everything else stays smooth.
+      let frames = 0
+      let start = 0
+      const watch = (time) => {
+        if (document.hidden || time < 2.5) return
+        if (!start) start = time
+        frames++
+        if (time - start < 2.5) return
+        gsap.ticker.remove(watch)
+        const fps = frames / (time - start)
+        if (fps < 45) {
+          // Stopping is not enough: drop each star's own layer too.
+          spins.forEach((spin) => spin.kill())
+          gsap.set('.spin', { clearProps: 'transform' })
+        }
+        root.current.dataset.stars = fps < 45 ? 'still' : 'spinning'
+      }
+      gsap.ticker.add(watch)
 
       // Parallax: nearer layers chase the pointer further.
       const movers = gsap.utils.toArray('.depth').map((layer, i) => ({
@@ -87,6 +90,7 @@ export default function Chaos() {
       window.addEventListener('pointermove', move)
       window.addEventListener('pointerdown', burst)
       return () => {
+        gsap.ticker.remove(watch)
         window.removeEventListener('pointermove', move)
         window.removeEventListener('pointerdown', burst)
         document.querySelectorAll('.spark').forEach((s) => s.remove())
@@ -97,16 +101,7 @@ export default function Chaos() {
 
   return (
     <div ref={root} className="chaos" aria-hidden="true">
-      <div className="burst" />
-      {[0, 1, 2].map((layer) => (
-        <div className="depth" key={layer}>
-          {bits
-            .filter((_, i) => i % 3 === layer)
-            .map((b, i) => (
-              <span key={i} className={`bit ${b.kind}`} style={{ left: `${b.left}%`, top: `${b.top}%`, '--size': `${b.size}px` }} />
-            ))}
-        </div>
-      ))}
+      <Stars />
       <Tape className="top" />
       <Tape className="bottom" />
     </div>
