@@ -22,6 +22,8 @@ const glyphs = {
   check: 'M3 2h18v20H3ZM7 12l-2 2 5 5 9-10-2-2-7 8Z',
   gauge: 'M12 3l11 9-2 9H3L1 12ZM11 17l6-9-3-1-5 8Z',
   search: 'M2 2h13l2 6-3 6 8 7-2 2-8-7-6 1-4-5ZM6 6v5l3 2h4l2-4-2-3Z',
+  sound: 'M2 8h5l7-6v20l-7-6H2ZM16 8l3 4-3 4 2 1 4-5-4-5Z',
+  mute: 'M2 8h5l7-6v20l-7-6H2ZM15 9l2-2 3 3 3-3 1 2-2 3 2 3-1 2-3-3-3 3-2-2 3-3Z',
   lock: 'M6 10V6l3-4h6l3 4v4h3v13H3V10ZM9 10h6V7l-1-2h-4L9 7ZM11 14v5h2v-5Z',
 }
 

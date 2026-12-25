@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { sections } from '../sections.js'
 import { animateInsignia } from '../motion.js'
+import { play } from '../sound.js'
 import Avatar from './Avatar.jsx'
 
 // The walkthrough: Matthew's insignia leads the visitor round the site in dialogue boxes.
@@ -45,7 +46,13 @@ export default function Tour({ screen, fromStart, onClose }) {
 
   useEffect(() => nextButton.current.focus({ preventScroll: true }), [step])
 
+  // A voice blip for every other letter typed.
+  useEffect(() => {
+    if (talking && count % 2 === 1) play('talk')
+  }, [count])
+
   const next = () => {
+    play('tourNext')
     if (talking) return setTyped(text.length) // first press finishes the sentence
     if (last) return onClose()
     setTyped(0)

@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { toggleMotion, still } from '../gsap.js'
+import { muted, play, toggleSound } from '../sound.js'
 import art from '../date.json'
 import { cv } from '../data.js'
 import Icon from './Icon.jsx'
@@ -82,6 +84,7 @@ export function DateStamp() {
 }
 
 export function Prompts({ inMenu, touring, onGuide }) {
+  const [quiet, setQuiet] = useState(muted)
   return (
     <div className="prompts">
       <span className="key"><b>↵</b> Confirm</span>
@@ -97,8 +100,30 @@ export function Prompts({ inMenu, touring, onGuide }) {
         <span className="long">Guide: {touring ? 'on' : 'off'}</span>
         <span className="short">?</span>
       </button>
-      <button type="button" className="motion" onClick={toggleMotion}>
-        Motion: {still ? 'off' : 'on'}
+      <button
+        type="button"
+        className="motion sound"
+        aria-pressed={!quiet}
+        aria-label={`Sound effects: ${quiet ? 'off' : 'on'}`}
+        onClick={() => {
+          toggleSound()
+          setQuiet(muted())
+        }}
+      >
+        <Icon name={quiet ? 'mute' : 'sound'} />
+        <span className="long">{quiet ? 'off' : 'on'}</span>
+      </button>
+      <button
+        type="button"
+        className="motion fx"
+        aria-label={`Motion: ${still ? 'off' : 'on'}`}
+        onClick={() => {
+          play(still ? 'on' : 'off')
+          toggleMotion()
+        }}
+      >
+        <span className="long">Motion: {still ? 'off' : 'on'}</span>
+        <span className="short">{still ? <s>FX</s> : 'FX'}</span>
       </button>
     </div>
   )

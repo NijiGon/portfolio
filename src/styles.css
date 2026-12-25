@@ -511,3 +511,11 @@ a.project:hover::before { opacity: .4; }
   .touring .menu-screen nav { padding-block: .25rem; }
   .touring .date { width: 4.8rem; }
 }
+
+/* Sound switch, and short labels so the top bar fits narrow phones */
+.fx .short { display: none; }
+@media (max-width: 420px) {
+  .prompts { gap: .35rem; }
+  .sound .long, .fx .long { display: none; }
+  .fx .short { display: inline; }
+}

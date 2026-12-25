@@ -3,6 +3,7 @@ import { gsap, useGSAP, still } from './gsap.js'
 import { profile } from './data.js'
 import { sections } from './sections.js'
 import { leave, makeGhost } from './motion.js'
+import { listen, play } from './sound.js'
 import { DateStamp, Prompts } from './components/Hud.jsx'
 import Tour from './components/Tour.jsx'
 import Chaos from './components/Chaos.jsx'
@@ -24,7 +25,9 @@ export default function App() {
   const busy = useRef(false)
   // The walkthrough runs on a first visit, and again whenever the Guide button asks.
   const [tour, setTour] = useState(() => (localStorage.getItem('tour') === 'done' ? null : { fromStart: false }))
+  useEffect(listen, [])
   const closeTour = () => {
+    play('tourClose')
     localStorage.setItem('tour', 'done')
     setTour(null)
   }
@@ -101,7 +104,11 @@ export default function App() {
       </div>
       <DateStamp />
       <div className="grain" aria-hidden="true" />
-      <Prompts inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => (tour ? closeTour() : setTour({ fromStart: true }))} />
+      <Prompts inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => {
+          if (tour) return closeTour()
+          play('tourOpen')
+          setTour({ fromStart: true })
+        }} />
       {tour && <Tour screen={target} fromStart={tour.fromStart} onClose={closeTour} />}
     </div>
   )

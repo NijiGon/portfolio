@@ -9,7 +9,8 @@ export const still = saved ? saved === 'off' : window.matchMedia('(prefers-reduc
 
 export function toggleMotion() {
   localStorage.setItem('motion', still ? 'on' : 'off')
-  window.location.reload()
+  // A beat, so the switch can be heard before the page restarts.
+  setTimeout(() => window.location.reload(), 180)
 }
 
 export { gsap, useGSAP }
