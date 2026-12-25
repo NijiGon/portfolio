@@ -45,19 +45,22 @@ export function Skills() {
 export function Projects() {
   return (
     <ul className="projects">
-      {projects.map((p) => (
-        <li key={p.name} className="reveal float">
-          <a href={p.link} target="_blank" rel="noreferrer">
-            <span className="stamp" title="Difficulty rank">{p.rank}</span>
-            <h2>{p.name}</h2>
-            <p>{p.summary}</p>
-            <ul className="tags">
-              {p.tech.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            {p.link && <span className="go">Open project ►</span>}
-          </a>
-        </li>
-      ))}
+      {projects.map((p) => {
+        // Private projects have nowhere to link to, so their card is not a link.
+        const Card = p.link ? 'a' : 'div'
+        return (
+          <li key={p.name} className="reveal float">
+            <Card className="project" {...(p.link && { href: p.link, target: '_blank', rel: 'noreferrer' })}>
+              <h2>{p.name}</h2>
+              <p>{p.summary}</p>
+              <ul className="tags">
+                {p.tech.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+              <span className="go">{p.link ? 'Open on GitHub ►' : 'Private code'}</span>
+            </Card>
+          </li>
+        )
+      })}
     </ul>
   )
 }
@@ -70,8 +73,9 @@ export function Experience() {
           <span className="when float">{e.when}</span>
           <div className="panel">
             <h2>{e.title}</h2>
-            {e.place && <h3>{e.place}</h3>}
-            <p>{e.detail}</p>
+            <ul className="points">
+              {e.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
           </div>
         </li>
       ))}

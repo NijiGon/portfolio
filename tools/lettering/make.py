@@ -100,7 +100,7 @@ def word(text, seed=0, tiles=(), hollow=(), stars=()):
 # text on the site: (art spelling, seed, tiled letters, hollow letters, starred letters)
 WORDS = {
     'Matthew': ('MaTTHeW', 1, (3,), (), ()),
-    'Emanuel': ('EMaNueL', 2, (), (3,), (2,)),
+    'Emmanuel': ('EMMaNueL', 2, (), (4,), (3,)),
     'Profile': ('PRoFiLe', 0, (3,), (), (6,)),
     'Stats': ('STaTS', 3, (), (2,), (2,)),
     'Requests': ('ReQueSTS', 4, (), (6,), (4,)),

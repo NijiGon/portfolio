@@ -67,7 +67,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .subtitle { display: inline-block; margin-top: .5rem; padding: 0 1rem; background: var(--red); border: var(--edge); font: 400 1.1rem/1.6 var(--display); text-transform: uppercase; letter-spacing: .08em; }
 
 /* The one panel: black, white edge, red drop. Every box on the site uses it. */
-.panel, .facts div, .chip, .projects a, .when, .phone, .screen-nav a { background: var(--black); color: var(--white); border: var(--edge); box-shadow: var(--drop); }
+.panel, .facts div, .chip, .project, .when, .phone, .screen-nav a { background: var(--black); color: var(--white); border: var(--edge); box-shadow: var(--drop); }
 
 .screen-nav { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; }
 .screen-nav a { white-space: nowrap; font: 400 1.3rem var(--display); text-transform: uppercase; padding: .3rem 1.25rem; rotate: var(--tilt); }
@@ -95,19 +95,19 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem; }
 .projects > li { display: flex; }
-.projects a { position: relative; width: 100%; display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; }
-.projects a:hover, .projects a:focus-visible { background: var(--white); color: var(--black); }
-.projects h2 { font-size: 1.9rem; padding-right: 3.5rem; }
-.stamp { position: absolute; top: -.9rem; right: -.6rem; width: 3.6rem; aspect-ratio: 1; display: grid; place-items: center; background: var(--red); border: var(--edge); font: 400 2rem var(--display); }
+.project { position: relative; width: 100%; display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; }
+a.project:hover, a.project:focus-visible { background: var(--white); color: var(--black); }
+.projects h2 { font-size: 1.9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tags li { background: var(--red); color: var(--white); padding: 0 .6rem; }
 .go { margin-top: auto; text-transform: uppercase; }
 
-.timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: start; }
+.timeline > li { display: grid; grid-template-columns: 11rem 1fr; gap: 1.75rem; align-items: start; }
 .when { font: 400 1.3rem var(--display); padding: .25rem .75rem; rotate: var(--tilt); text-align: center; margin-top: 1rem; }
 .panel { padding: 1.1rem 1.75rem; margin-bottom: 1.75rem; }
 .timeline h2 { font-size: 1.8rem; }
-.timeline h3 { font-size: 1.1rem; background: var(--red); display: inline-block; padding: 0 .5rem; margin: .25rem 0 .5rem; }
+.points { list-style: square; padding-left: 1.2rem; margin-top: .5rem; }
+.points li::marker { color: var(--red); }
 
 .phone { align-self: center; width: min(100%, 620px); rotate: var(--tilt); padding: 1rem 1.25rem 1.5rem; }
 .phone-title { font-size: 2.6rem; width: max-content; padding: 0 .75rem; background: var(--red); border: var(--edge); }
@@ -156,9 +156,9 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
   .plain { font-size: .95rem; }
   .wedge { top: 58svh; bottom: auto; width: 100%; height: 100lvh; clip-path: polygon(0 8svh, 100% 0, 100% 100%, 0 100%); }
   .wedge::after { clip-path: polygon(0 8svh, 100% 0, 100% 10px, 0 calc(8svh + 10px)); }
-  .about, .timeline li { grid-template-columns: 1fr; }
+  .about, .timeline > li { grid-template-columns: 1fr; }
   .portrait { justify-self: center; width: 100%; max-width: 220px; }
-  .timeline li { gap: .75rem; }
+  .timeline > li { gap: .75rem; }
   .when { justify-self: start; margin-top: 0; }
   .skills { gap: 1.5rem 1.25rem; }
   .phone { padding: .9rem .9rem 1.25rem; }
@@ -266,3 +266,50 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 
 /* The dissolving copy of whatever was clicked */
 .ghost { position: fixed; z-index: 30; margin: 0; pointer-events: none; rotate: var(--tilt); }
+
+/* Five commands: the word artwork has air above and below its letters, so let neighbours share it */
+.label .word-art { margin-block: -.22em; }
+.points li { line-height: 1.35; margin-bottom: .3rem; }
+@media (max-width: 700px) {
+  .menu a { min-height: 2.3rem; }
+  .menu-screen { gap: .5rem; }
+  .menu-screen > .silhouette { min-height: 50px; }
+}
+@media (max-width: 700px) and (max-height: 760px) {
+  .menu-screen > .hint { display: none; }
+  .hero-name { font-size: 2.2rem; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .menu a { min-height: 1.95rem; }
+  .label { font-size: 1.1rem; }
+  .menu-screen > .silhouette { display: none; }
+}
+@media (max-width: 360px) {
+  .hero-name { font-size: 2.05rem; }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  .menu-screen { padding-block: 3.6rem .4rem; gap: .3rem; justify-content: flex-start; }
+  .hero-role { display: none; }
+  .hero-name { font-size: 1.5rem; }
+  .label { font-size: 1.15rem; }
+  .menu a { min-height: 0; }
+}
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 850px) {
+  .label { font-size: clamp(1.5rem, 4vh, 2.6rem); }
+  .hero-name { font-size: clamp(2rem, min(4.4vw, 7.4vh), 4.2rem); }
+  .menu-screen { gap: .75rem; }
+}
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 850px) {
+  .menu-screen { padding-top: 1rem; gap: .25rem; }
+  .hero-role { margin-top: 1.4rem; font-size: 1.15rem; }
+  .label { font-size: clamp(1.4rem, 3.7vh, 2.4rem); }
+}
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 700px) {
+  .menu-screen > .hint { display: none; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .wedge { top: 43svh; }
+}
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 700px) {
+  .tape { display: none; }
+}

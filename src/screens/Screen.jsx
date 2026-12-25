@@ -49,9 +49,6 @@ export default function Screen({ id, morph }) {
         })
       })
       if (root.current.querySelector('.silhouette')) idleFigure()
-      if (root.current.querySelector('.stamp')) {
-        gsap.to('.stamp', { rotation: 360, duration: 0.8, ease: 'back.inOut(2)', repeat: -1, repeatDelay: 2.5, stagger: 0.4, delay: 1.5 })
-      }
     },
     { scope: root },
   )
