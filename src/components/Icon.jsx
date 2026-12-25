@@ -19,6 +19,9 @@ const glyphs = {
   network: 'M9 1h6v6h-2v4h7v6h3v6h-8v-6h3v-4H6v4h3v6H1v-6h3v-6h7V7H9Z',
   cart: 'M1 2h5l1 3h16l-3 11H8L5 5H1ZM8 18h4v4H8ZM16 18h4v4h-4Z',
   download: 'M9 1h6v10h5l-8 9-8-9h5ZM3 20h18v3H3Z',
+  check: 'M3 2h18v20H3ZM7 12l-2 2 5 5 9-10-2-2-7 8Z',
+  gauge: 'M12 3l11 9-2 9H3L1 12ZM11 17l6-9-3-1-5 8Z',
+  search: 'M2 2h13l2 6-3 6 8 7-2 2-8-7-6 1-4-5ZM6 6v5l3 2h4l2-4-2-3Z',
   lock: 'M6 10V6l3-4h6l3 4v4h3v13H3V10ZM9 10h6V7l-1-2h-4L9 7ZM11 14v5h2v-5Z',
 }
 

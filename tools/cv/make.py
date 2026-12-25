@@ -51,6 +51,7 @@ for label, items in [
     ('Frameworks', '.NET (6 and 10), ASP.NET, Entity Framework Core, Angular, Laravel, NestJS, Express, Prisma'),
     ('Messaging and workflow', 'RabbitMQ, Camunda, CIB seven'),
     ('Reporting and tools', 'JasperReports, PDF generation, Docker, Git, Redis, PostgreSQL'),
+    ('Testing and observability', 'Playwright, API and UI automation, OpenTelemetry, JMeter, k6, SonarQube'),
 ]:
     story.append(Paragraph(f'<b>{label}:</b> {escape(items)}', body))
 
@@ -61,10 +62,10 @@ story += [b(point['text']) for point in role['points']]
 
 story.append(p('PROJECTS', heading))
 for project in data['projects']:
-    block = [p(f'{project["name"]} | {", ".join(project["tech"])}', job), b(project['summary'])]
+    head = escape(f'{project["name"]} | {", ".join(project["tech"])}')
     if project.get('link'):
-        block.append(Paragraph(link(project['link']), bullet))
-    story.append(KeepTogether(block))
+        head += f' | {link(project["link"])}'
+    story.append(KeepTogether([Paragraph(head, job), b(project['summary'])]))
 
 story += [p('EDUCATION', heading), p('BINUS University', job), p('Computer Science')]
 
