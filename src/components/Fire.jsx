@@ -4,7 +4,7 @@ import { gsap, useGSAP, still } from '../gsap.js'
 // Cel-shaded fire, the way it is hand-animated: pointed tongues that sway, stretch and throw off
 // flamelets, filled flat in red and white with a black edge. Coordinates are those of the insignia
 // drawing, on a canvas reaching past it (VIEW) so the flames can leap clear of the emblem.
-const VIEW = { x: -120, y: -200, width: 840, height: 810 }
+const VIEW = { x: -160, y: -220, width: 1040, height: 830 }
 
 const vertex = `
 attribute vec2 corner;
@@ -18,11 +18,11 @@ void main() {
 const tongues = [
   [150, 380, -0.62, -0.78, 215, 62, 0.0],
   [190, 290, -0.3, -0.95, 250, 66, 1.7],
-  [265, 250, 0.02, -1.0, 330, 78, 3.1],
-  [350, 250, 0.3, -0.95, 345, 74, 4.6],
-  [420, 300, 0.62, -0.78, 300, 70, 0.9],
-  [430, 370, 0.92, -0.4, 255, 60, 2.4],
-  [400, 425, 0.98, 0.04, 190, 46, 5.2],
+  [265, 250, 0.02, -1.0, 285, 76, 3.1],
+  [350, 250, 0.3, -0.95, 275, 72, 4.6],
+  [415, 300, 0.62, -0.78, 225, 66, 0.9],
+  [420, 370, 0.92, -0.4, 180, 56, 2.4],
+  [395, 425, 0.98, 0.04, 160, 44, 5.2],
   [170, 430, -0.96, -0.2, 170, 46, 3.9],
 ]
 
@@ -71,15 +71,15 @@ float tongue(vec2 base, vec2 dir, float len, float width, float phase) {
 // Small diamonds of flame that break off and rise.
 float flamelet(float k) {
   float life = fract(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0));
-  vec2 c = vec2(120.0 + 420.0 * hash(k + floor(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0))), 190.0 - 210.0 * life);
+  vec2 c = vec2(120.0 + 340.0 * hash(k + floor(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0))), 190.0 - 210.0 * life);
   c.x += sin(life * 9.0 + k) * 18.0 + life * 60.0;
   vec2 d = abs(p - c);
   return (1.0 - life) * 17.0 - (d.x + d.y * 0.45);
 }
 
 void main() {
-  // Nothing burns out here, so skip the work.
-  if (p.x < -40.0 || p.x > 650.0 || p.y > 530.0) { gl_FragColor = vec4(0.0); return; }
+  // No flame reaches below this, so skip the work.
+  if (p.y > 540.0) { gl_FragColor = vec4(0.0); return; }
   // The body of the fire, behind the face, with a rippling edge.
   vec2 q = p - vec2(295.0, 362.0);
   float a = atan(q.y, q.x);

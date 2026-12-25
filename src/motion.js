@@ -26,7 +26,7 @@ export function animateInsignia() {
   gsap
     .timeline({ delay: 0.15 })
     .from('.ins-back', { scale: 0, rotation: -200, ...at(300, 300), duration: 0.7, ease: 'back.out(1.7)' })
-    .from('.ins-fire, .ins-drawn-flames', { scale: 0, transformOrigin: '49% 69%', duration: 0.6, ease: 'back.out(1.8)' }, 0.2)
+    .from('.ins-fire, .ins-drawn-flames', { scale: 0, transformOrigin: '44% 70%', duration: 0.6, ease: 'back.out(1.8)' }, 0.2)
     .from('.ins-beret', { y: -260, rotation: -50, ...at(290, 170), duration: 0.55, ease: 'bounce.out' }, 0.35)
     .from('.ins-glasses', { x: 340, rotation: 30, opacity: 0, ...at(300, 310), duration: 0.45, ease: 'back.out(2)' }, 0.55)
     .from('.ins-bow', { scale: 0, rotation: 180, ...at(305, 488), duration: 0.45, ease: 'back.out(3)' }, 0.75)
