@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, still } from './gsap.js'
 import { profile } from './data.js'
 import { sections } from './sections.js'
-import { leave } from './motion.js'
+import { leave, makeGhost } from './motion.js'
 import { DateStamp, Prompts } from './components/Hud.jsx'
 import Chaos from './components/Chaos.jsx'
 import Menu from './screens/Menu.jsx'
@@ -51,13 +51,15 @@ export default function App() {
     const key = next === 'menu' ? current : next
     const source = still ? null : root.current.querySelector(`.stage [data-morph="${key}"]`)
 
+    // A lookalike left over from an interrupted change has nowhere to go.
+    document.querySelectorAll('.ghost').forEach((ghost) => ghost.remove())
+
     const swap = () => {
-      const morph = source && { id: key, rect: source.getBoundingClientRect() }
+      // If the URL moved on while content was leaving, the travelling element no longer matches.
+      const morph = source && targetRef.current === next && { id: key, rect: source.getBoundingClientRect(), ghost: makeGhost(source) }
       shownRef.current = targetRef.current
       window.scrollTo(0, 0)
-      // If the URL moved on while content was leaving, the travelling element no longer matches.
-      const matches = shownRef.current === next
-      setView({ id: shownRef.current, from: current, morph: matches ? morph : null })
+      setView({ id: shownRef.current, from: current, morph: morph || null })
       busy.current = false
     }
 

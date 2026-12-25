@@ -16,7 +16,7 @@ export default function Menu({ initial, morph }) {
       if (still) return
       const landing = morph && root.current.querySelector(`[data-morph="${morph.id}"]`)
       if (landing) {
-        arrive(landing, morph.rect, -5)
+        arrive(landing, morph, -4)
         gsap.from(landing.parentElement.querySelectorAll('.plain, .slash'), { opacity: 0, delay: 0.45, duration: 0.25 })
       }
       const others = gsap.utils.toArray('.menu li').filter((li) => !li.contains(landing))

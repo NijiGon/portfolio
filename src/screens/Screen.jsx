@@ -21,7 +21,7 @@ export default function Screen({ id, morph }) {
     () => {
       if (still) return
       const travelling = morph?.id === id
-      if (travelling) arrive(root.current.querySelector('.title'), morph.rect)
+      if (travelling) arrive(root.current.querySelector('.title'), morph)
       const tl = gsap.timeline({ delay: 0.05 })
       if (!travelling) tl.from('h1 .letter', { y: -80, opacity: 0, duration: 0.3, ease: 'back.out(3)', stagger: 0.035 })
       tl.from('.subtitle', { x: -60, opacity: 0, duration: 0.25 }, travelling ? 0.3 : '-=0.2')

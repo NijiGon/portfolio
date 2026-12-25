@@ -263,3 +263,6 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
   .date { width: 6rem; }
   .menu-screen { padding-top: 4.6rem; }
 }
+
+/* The dissolving copy of whatever was clicked */
+.ghost { position: fixed; z-index: 30; margin: 0; pointer-events: none; rotate: var(--tilt); }
