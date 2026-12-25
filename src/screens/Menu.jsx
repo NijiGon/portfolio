@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { helpOpen } from '../keys.js'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { profile } from '../data.js'
 import { sections } from '../sections.js'
@@ -44,17 +45,29 @@ export default function Menu({ initial, morph }) {
     { dependencies: [active], scope: root },
   )
 
-  const onKeyDown = (e) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
-    if (!step) return
-    e.preventDefault()
-    const next = (active + step + sections.length) % sections.length
-    setActive(next)
-    links.current[next].focus()
-  }
+  // Listens on the window, so the arrows work before anything has been clicked or focused.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || helpOpen()) return
+      if (e.key === 'Enter') {
+        // A focused link handles Enter itself, and the guide uses it while it is up.
+        const free = !e.target.closest?.('a, button') && !document.documentElement.classList.contains('touring')
+        if (free) links.current[active].click()
+        return
+      }
+      const step = { ArrowDown: 1, s: 1, S: 1, ArrowUp: -1, w: -1, W: -1 }[e.key]
+      if (!step) return
+      e.preventDefault()
+      const next = (active + step + sections.length) % sections.length
+      setActive(next)
+      links.current[next].focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active])
 
   return (
-    <main ref={root} className="menu-screen" onKeyDown={onKeyDown}>
+    <main ref={root} className="menu-screen">
       <header>
         <h1 className="hero-name">
           <Lettering text={profile.name} />

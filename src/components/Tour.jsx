@@ -3,6 +3,7 @@ import { gsap, useGSAP, still } from '../gsap.js'
 import { sections } from '../sections.js'
 import { animateInsignia } from '../motion.js'
 import { play } from '../sound.js'
+import { helpOpen } from '../keys.js'
 import Avatar from './Avatar.jsx'
 
 // The walkthrough: Matthew's insignia leads the visitor round the site in dialogue boxes.
@@ -60,13 +61,27 @@ export default function Tour({ screen, fromStart, onClose }) {
     go(steps[step + 1][0])
   }
 
-  // Esc skips the tour; Enter moves on even when focus is on the page behind.
+  const back = () => {
+    if (step === 0) return
+    play('tourNext')
+    setTyped(0)
+    setStep(step - 1)
+    go(steps[step - 1][0])
+  }
+
+  // Esc skips the tour; → / Enter / Space move on and ← goes back, wherever focus is.
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation()
-        onClose()
-      } else if (e.key === 'Enter' && !e.target.closest('a, button')) next()
+      if (e.ctrlKey || e.metaKey || e.altKey || helpOpen()) return
+      const onControl = e.target.closest?.('a, button')
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') next()
+      else if (e.key === 'ArrowLeft') back()
+      else if ((e.key === 'Enter' || e.key === ' ') && !onControl) next()
+      else return
+      // Handled here, so the same key doesn't also switch screens behind the guide.
+      e.preventDefault()
+      e.stopPropagation()
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)

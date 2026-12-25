@@ -83,16 +83,22 @@ export function DateStamp() {
   )
 }
 
-export function Prompts({ inMenu, touring, onGuide }) {
+export function Prompts({ inMenu, touring, onGuide, onKeys }) {
   const [quiet, setQuiet] = useState(muted)
   return (
     <div className="prompts">
-      <span className="key"><b>↵</b> Confirm</span>
+      <span className="key confirm"><b>↵</b> Confirm</span>
       {inMenu ? (
         <span className="key"><b>↕</b> Select</span>
       ) : (
-        <a className="key" href="#/"><b>Esc</b> Back</a>
+        <>
+          <span className="key"><b>◄►</b> Switch</span>
+          <a className="key" href="#/"><b>Esc</b> Back</a>
+        </>
       )}
+      <button type="button" className="key keys-button" onClick={onKeys}>
+        <b>?</b> <span className="word">Keys</span>
+      </button>
       <a className="cv" href={cv} download>
         <Icon name="download" /> CV
       </a>

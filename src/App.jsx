@@ -7,6 +7,8 @@ import { listen, play } from './sound.js'
 import { DateStamp, Prompts } from './components/Hud.jsx'
 import Tour from './components/Tour.jsx'
 import Trail from './components/Trail.jsx'
+import Keys from './components/Keys.jsx'
+import { listenKeys } from './keys.js'
 import Chaos from './components/Chaos.jsx'
 import Menu from './screens/Menu.jsx'
 import Screen from './screens/Screen.jsx'
@@ -27,6 +29,8 @@ export default function App() {
   // The walkthrough runs on a first visit, and again whenever the Guide button asks.
   const [tour, setTour] = useState(() => (localStorage.getItem('tour') === 'done' ? null : { fromStart: false }))
   useEffect(listen, [])
+  const [help, setHelp] = useState(false)
+  useEffect(() => listenKeys(() => setHelp(true)), [])
   const closeTour = () => {
     play('tourClose')
     localStorage.setItem('tour', 'done')
@@ -35,14 +39,9 @@ export default function App() {
 
   useEffect(() => {
     const onHash = () => setTarget(fromHash())
-    const onKey = (e) => {
-      if (e.key === 'Escape' && fromHash() !== 'menu') window.location.hash = '/'
-    }
     window.addEventListener('hashchange', onHash)
-    window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('hashchange', onHash)
-      window.removeEventListener('keydown', onKey)
     }
   }, [])
 
@@ -105,8 +104,9 @@ export default function App() {
       </div>
       <DateStamp />
       <div className="grain" aria-hidden="true" />
+      {help && <Keys onClose={() => setHelp(false)} />}
       <Trail />
-      <Prompts inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => {
+      <Prompts onKeys={() => setHelp(true)} inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => {
           if (tour) return closeTour()
           play('tourOpen')
           setTour({ fromStart: true })

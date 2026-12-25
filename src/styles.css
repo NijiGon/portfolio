@@ -524,3 +524,25 @@ a.project:hover::before { opacity: .4; }
 html, body { cursor: url('/cursor.svg') 2 2, auto; }
 a, button, .chip, a.project, .tour-actions button { cursor: url('/cursor-pointer.svg') 2 2, pointer !important; }
 .trail { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* Keyboard shortcuts panel */
+.keys-button { cursor: pointer; }
+.keys-help { margin: auto; width: min(34rem, 92vw); max-height: 92svh; background: var(--black); color: var(--white); border: var(--edge); box-shadow: 10px 10px 0 var(--red); padding: 0; font: inherit; }
+.keys-help::backdrop { background: #000c; }
+.keys-help > div { padding: 1.25rem 1.75rem 1.5rem; }
+.keys-help h2 { font-size: 2rem; display: inline-block; background: var(--red); padding: 0 1rem; rotate: var(--tilt); }
+.keys-help dl { margin: 1rem 0; }
+.keys-help dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .25rem 0; border-bottom: 1px dashed #fff4; }
+.keys-help dt { font-family: var(--display); color: var(--red); white-space: pre; }
+.keys-help button { cursor: pointer; font: 400 1.1rem var(--display); text-transform: uppercase; background: var(--white); color: var(--black); border: 0; padding: .35rem 1.2rem; rotate: var(--tilt); box-shadow: 4px 4px 0 var(--red); }
+/* The bar of hints gives up the less useful ones first */
+@media (max-width: 1400px) { .prompts .confirm { display: none; } }
+@media (max-width: 1100px) { .prompts span.key, .prompts a.key { display: none; } }
+@media (max-width: 700px) { .keys-button { display: none; } }
+@media (max-width: 1100px) {
+  .keys-button .word { display: none; }
+  .keys-button { padding-right: .25rem; }
+  .prompts { gap: .45rem; }
+  .menu-screen { padding-bottom: 4rem; }
+}
+@media (max-width: 700px) { .menu-screen { padding-bottom: 1.25rem; } }
