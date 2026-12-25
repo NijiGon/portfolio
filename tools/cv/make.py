@@ -42,7 +42,7 @@ story.append(Paragraph(' | '.join(details), body))
 
 story += [p('SUMMARY', heading), p(
     'Software developer building back-end and platform systems since 2024, mainly in .NET with Angular front ends. '
-    'Focused on messaging reliability, system modernisation and API security, with 180+ merged pull requests at work.')]
+    'Focused on messaging reliability, system modernisation and API security, with 181 merged pull requests across 61 repositories at work.')]
 
 story.append(p('SKILLS', heading))
 for label, items in [
