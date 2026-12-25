@@ -16,7 +16,7 @@ npm run build    # output in dist/
 - The background words are `shouts` in `src/data.js`.
 - Visitors can switch animation off with the **Motion** button; it starts off if their system asks for reduced motion.
 - Menu names are in `src/sections.js`; colors are at the top of `src/styles.css`.
-- The avatar is a hand-drawn vector, built by `tools/avatar/make.py`.
+- The avatar is a vector insignia, built by `tools/avatar/make.py`.
 - Keep in step: `<title>` and the description in `index.html`.
 
 ## Deploy to GitHub Pages

@@ -1,11 +1,11 @@
 import art from '../avatar.svg'
 
-// Hand-drawn vector illustration of Matthew in graduation dress (tools/avatar/make.py).
+// Matthew's insignia: beret, tassel and hexagonal glasses in flames (tools/avatar/make.py).
 // The wrapper keeps the `silhouette` class that the animations and layout hook into.
 export default function Avatar() {
   return (
     <div className="silhouette">
-      <img src={art} alt="Illustration of Matthew in a graduation beret and gown, arms crossed" />
+      <img src={art} alt="Matthew's insignia: a graduation beret and hexagonal glasses wreathed in flames" />
     </div>
   )
 }

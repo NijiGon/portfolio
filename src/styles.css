@@ -393,3 +393,20 @@ a.project:hover::before { opacity: .4; }
 @media (max-width: 700px) and (max-height: 620px) {
   .menu-screen > .silhouette { display: none; }
 }
+
+/* The avatar is a square insignia: no frame, no crop */
+.menu-screen > .silhouette { left: 74%; bottom: 14vh; width: min(34vw, 500px, 62vh); }
+.menu-screen > .silhouette img { filter: drop-shadow(-12px 10px 0 var(--black)); }
+.about .silhouette { max-width: 340px; aspect-ratio: 1; overflow: visible; background: none; border: 0; box-shadow: none; }
+.about .silhouette img { height: auto; object-fit: contain; }
+@media (max-width: 700px) {
+  .menu-screen > .silhouette { width: 100%; }
+  .menu-screen > .silhouette img { height: 100%; object-fit: contain; object-position: center; }
+  .about .silhouette { max-width: 250px; }
+}
+.menu-screen > .silhouette { width: min(38vw, 560px, 68vh); bottom: 12vh; }
+.about .silhouette { max-width: 380px; aspect-ratio: auto; }
+@media (max-width: 700px) {
+  .menu-screen > .silhouette { width: 100%; }
+  .about .silhouette { max-width: 280px; }
+}
