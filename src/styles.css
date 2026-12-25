@@ -546,3 +546,4 @@ a, button, .chip, a.project, .tour-actions button { cursor: url('/cursor-pointer
   .menu-screen { padding-bottom: 4rem; }
 }
 @media (max-width: 700px) { .menu-screen { padding-bottom: 1.25rem; } }
+@media (max-height: 500px) { .menu-screen { padding-bottom: .4rem; } }
