@@ -80,16 +80,22 @@ glasses += [P(d, RED) for d in GLASS]
 glasses.append('<clipPath id="lenses">' + ''.join(f'<path d="{d}"/>' for d in GLASS) + '</clipPath>')
 glasses.append('<g clip-path="url(#lenses)">' + G('glint', *[P(d, WHITE) for d in GLINTS], *[P(d, INK) for d in SLASH]) + '</g>')
 
-art = [black for black, _ in pieces] + [white for _, white in pieces]
-art += [
+# Back, flames, then everything in front. The front pieces carry their own rims, so they read against the fire.
+def edged(name, *shapes):
+    return [outline(d, INK, 30) for d in shapes] + [outline(d, WHITE, 16) for d in shapes]
+
+art = [
+    pieces[0][0], pieces[0][1],
     G('back', P(BACK, INK)),
+    '<!--fire-->',
     G('flame-red', P(RED_FLAME, RED)),
     G('flame-white', P(WHITE_FLAME, WHITE)),
+    '<!--/fire-->',
     *[G('ember', P(e, WHITE)) for e in EMBERS],
-    G('beret', P(BERET, INK), P(CROWN, RED), *[P(d, DEEP) for d in STREAKS], P(BRIM, WHITE)),
-    G('tassel', P(CORD, RED), P(TASSEL, RED), P(KNOT, WHITE)),
+    G('beret', *edged('beret', BERET), P(BERET, INK), P(CROWN, RED), *[P(d, DEEP) for d in STREAKS], P(BRIM, WHITE)),
+    G('tassel', *edged('tassel', CORD, TASSEL, KNOT), P(CORD, RED), P(TASSEL, RED), P(KNOT, WHITE)),
     G('glasses', *glasses),
-    G('bow', f'<path d="{BOW}" fill="{INK}" stroke="{WHITE}" stroke-width="8"/>', P(BOW_KNOT, RED)),
+    G('bow', *edged('bow', BOW), f'<path d="{BOW}" fill="{INK}" stroke="{WHITE}" stroke-width="8"/>', P(BOW_KNOT, RED)),
 ]
 
 out = Path(__file__).resolve().parents[2] / 'src' / 'avatar.svg'

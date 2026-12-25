@@ -54,7 +54,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .menu a.active { color: var(--black); }
 .menu a.active .slash { visibility: visible; }
 .menu a.active .silhouette { display: block; width: 100%; }
-.silhouette svg { display: block; width: 100%; overflow: visible; }
+.silhouette .insignia { display: block; width: 100%; overflow: visible; }
 .shadow { display: none; }
 .menu-screen > .silhouette { position: absolute; left: 74%; translate: -50% 0; bottom: 0; width: min(34vw, 500px, 74vh); }
 .menu-screen > .silhouette .shadow { display: inline; }
@@ -76,7 +76,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .portrait { justify-self: stretch; }
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; align-items: start; }
 .about .silhouette { max-width: 300px; background: var(--red); border: var(--edge); box-shadow: 10px 10px 0 var(--black); rotate: var(--tilt); }
-.about .silhouette svg { overflow: hidden; }
+.about .silhouette .insignia { overflow: hidden; }
 .facts { display: flex; flex-wrap: wrap; gap: 1.25rem; }
 .facts div { padding: .4rem 1.25rem; rotate: var(--tilt); }
 .facts dt { color: var(--red); text-transform: uppercase; }
@@ -145,7 +145,7 @@ a.project:hover, a.project:focus-visible { background: var(--white); color: var(
   .menu-screen { justify-content: flex-start; }
   .menu-screen > header { order: 0; }
   .menu-screen > .silhouette { order: 1; position: static; translate: none; flex: 1 1 0; min-height: 90px; width: 100%; }
-  .menu-screen > .silhouette svg { height: 100%; }
+  .menu-screen > .silhouette .insignia { height: 100%; }
   .menu-screen > nav { order: 2; }
   .menu-screen > .hint { order: 3; font-size: 1.05rem; }
   .hero-name { font-size: clamp(2.1rem, 12vw, 3.4rem); }
@@ -378,14 +378,14 @@ a.project:hover::before { opacity: .4; }
 }
 
 /* Avatar illustration */
-.silhouette svg { display: block; width: 100%; }
+.silhouette .insignia { display: block; width: 100%; }
 .menu-screen > .silhouette { width: min(34vw, 500px, 64vh); }
 .about .silhouette { max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; }
-.about .silhouette svg { height: 100%; object-fit: cover; object-position: top; }
+.about .silhouette .insignia { height: 100%; object-fit: cover; object-position: top; }
 .face { width: 3.4rem; height: 3.4rem; flex: none; background: #f7941d; border: 2px solid var(--white); rotate: -5deg; }
 @media (max-width: 700px) {
   .menu-screen > .silhouette { width: 100%; min-height: 120px; }
-  .menu-screen > .silhouette svg { height: 100%; object-fit: contain; object-position: bottom; }
+  .menu-screen > .silhouette .insignia { height: 100%; object-fit: contain; object-position: bottom; }
   .about .silhouette { max-width: 240px; }
   .face { width: 2.6rem; height: 2.6rem; }
 }
@@ -396,10 +396,10 @@ a.project:hover::before { opacity: .4; }
 /* The avatar is a square insignia: no frame, no crop */
 .menu-screen > .silhouette { left: 74%; bottom: 14vh; width: min(34vw, 500px, 62vh); }
 .about .silhouette { max-width: 340px; aspect-ratio: 1; overflow: visible; background: none; border: 0; box-shadow: none; }
-.about .silhouette svg { height: auto; object-fit: contain; }
+.about .silhouette .insignia { height: auto; object-fit: contain; }
 @media (max-width: 700px) {
   .menu-screen > .silhouette { width: 100%; }
-  .menu-screen > .silhouette svg { height: 100%; object-fit: contain; object-position: center; }
+  .menu-screen > .silhouette .insignia { height: 100%; object-fit: contain; object-position: center; }
   .about .silhouette { max-width: 250px; }
 }
 .menu-screen > .silhouette { width: min(38vw, 560px, 68vh); bottom: 12vh; }
@@ -410,8 +410,23 @@ a.project:hover::before { opacity: .4; }
 }
 
 /* Inline insignia: keep its drawing from being clipped while pieces fly */
-.silhouette svg { width: 100%; height: auto; overflow: visible; }
+.silhouette .insignia { width: 100%; height: auto; overflow: visible; }
 @media (max-width: 700px) {
-  .menu-screen > .silhouette svg { height: 100%; }
-  .about .silhouette svg { height: auto; }
+  .menu-screen > .silhouette .insignia { height: 100%; }
+  .about .silhouette .insignia { height: auto; }
+}
+
+/* The insignia: drawing behind, fire, drawing in front */
+.insignia { position: relative; width: 100%; aspect-ratio: 640 / 620; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* The fire's canvas reaches past the drawing: VIEW in Fire.jsx, as percentages of the 640 x 620 drawing */
+.ins-fire { position: absolute; left: -15.625%; top: -30.645%; width: 131.25%; height: 130.645%; }
+.ins-fire canvas { display: block; width: 100%; height: 100%; }
+.on-fire .ins-drawn-flames { display: none; }
+@media (max-width: 700px) {
+  .menu-screen > .silhouette { display: flex; justify-content: center; }
+  .menu-screen > .silhouette .insignia { width: auto; height: 100%; max-width: 100%; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .menu-screen > .silhouette { display: none; }
 }

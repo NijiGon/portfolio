@@ -26,17 +26,14 @@ export function animateInsignia() {
   gsap
     .timeline({ delay: 0.15 })
     .from('.ins-back', { scale: 0, rotation: -200, ...at(300, 300), duration: 0.7, ease: 'back.out(1.7)' })
-    .from('.ins-flame-red', { scale: 0, ...at(200, 440), duration: 0.5, ease: 'back.out(2.4)' }, 0.2)
-    .from('.ins-flame-white', { scale: 0, ...at(220, 400), duration: 0.5, ease: 'back.out(2.4)' }, 0.3)
+    .from('.ins-fire, .ins-drawn-flames', { scale: 0, transformOrigin: '49% 69%', duration: 0.6, ease: 'back.out(1.8)' }, 0.2)
     .from('.ins-beret', { y: -260, rotation: -50, ...at(290, 170), duration: 0.55, ease: 'bounce.out' }, 0.35)
     .from('.ins-glasses', { x: 340, rotation: 30, opacity: 0, ...at(300, 310), duration: 0.45, ease: 'back.out(2)' }, 0.55)
     .from('.ins-bow', { scale: 0, rotation: 180, ...at(305, 488), duration: 0.45, ease: 'back.out(3)' }, 0.75)
 
   const forever = (target, vars) => gsap.to(target, { repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.3, ...vars })
-  // Spikes rock, flames lick at different speeds so they never line up.
+  // Spikes rock and the loose ends swing. The fire moves by itself (components/Fire.jsx).
   forever('.ins-back', { rotation: 5, scale: 1.04, ...at(300, 300), duration: 1.1 })
-  forever('.ins-flame-red', { scaleX: 1.07, scaleY: 0.95, skewX: -5, ...at(200, 440), duration: 0.34 })
-  forever('.ins-flame-white', { scaleX: 0.95, scaleY: 1.08, skewX: 5, ...at(220, 400), duration: 0.27 })
   forever('.ins-tassel', { rotation: -13, ...at(255, 68), duration: 0.55 })
   forever('.ins-bow', { rotation: 7, ...at(305, 488), duration: 0.8 })
 
