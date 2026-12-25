@@ -6,6 +6,7 @@ import { leave, makeGhost } from './motion.js'
 import { listen, play } from './sound.js'
 import { DateStamp, Prompts } from './components/Hud.jsx'
 import Tour from './components/Tour.jsx'
+import Trail from './components/Trail.jsx'
 import Chaos from './components/Chaos.jsx'
 import Menu from './screens/Menu.jsx'
 import Screen from './screens/Screen.jsx'
@@ -104,6 +105,7 @@ export default function App() {
       </div>
       <DateStamp />
       <div className="grain" aria-hidden="true" />
+      <Trail />
       <Prompts inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => {
           if (tour) return closeTour()
           play('tourOpen')

@@ -519,3 +519,8 @@ a.project:hover::before { opacity: .4; }
   .sound .long, .fx .long { display: none; }
   .fx .short { display: inline; }
 }
+
+/* Custom cursor (public/cursor*.svg; the numbers are the tip's position) and its trail */
+html, body { cursor: url('/cursor.svg') 2 2, auto; }
+a, button, .chip, a.project, .tour-actions button { cursor: url('/cursor-pointer.svg') 2 2, pointer !important; }
+.trail { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }

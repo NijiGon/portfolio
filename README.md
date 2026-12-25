@@ -18,6 +18,7 @@ npm run build    # output in dist/
 - Menu names are in `src/sections.js`; colors are at the top of `src/styles.css`.
 - The avatar is a vector insignia, built by `tools/avatar/make.py`.
 - Acid-jazz sound effects are synthesized in `src/sound.js`; the speaker button mutes them.
+- The cursor is `public/cursor.svg` and `cursor-pointer.svg`; the trail is `src/components/Trail.jsx`.
 - A guided tour (`src/components/Tour.jsx`, lines at the top) runs on a first visit; the Guide button replays it.
 - Keep in step: `<title>` and the description in `index.html`.
 
