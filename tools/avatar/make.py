@@ -147,39 +147,9 @@ s.append(P('M402 303 C378 296 356 306 351 326 C346 345 356 368 374 388 C384 398 
 s.append(P('M400 312 C380 306 362 318 362 336 C364 352 374 362 384 372 C390 366 384 358 392 356 C402 358 406 370 412 376 C414 362 400 352 404 340 C408 326 410 318 400 312 Z',SHADE))
 s.append(P('M394 320 C378 320 372 332 376 345 C380 340 386 340 390 346 C398 340 398 330 394 320 Z',DARK))
 
-# eyes: large and sharp, heavy black upper lid, tall iris with a hard highlight
-s.append(P('M504 268 L522 254 L550 256 L570 270 L578 284 L544 290 L518 284 Z','#f4ece4'))
-s.append(P('M524 255 L550 256 C560 262 562 276 554 287 L536 289 C524 282 520 268 524 255 Z','#4a2a1a'))
-s.append(P('M532 256 L548 257 C554 264 554 274 548 281 L538 282 C530 276 529 264 532 256 Z','#160b07'))
-s.append(P('M526 262 L538 259 L537 269 L527 271 Z','#ffffff'))
-s.append('<circle cx="548" cy="278" r="2.6" fill="#fff"/>')
-s.append(P('M488 264 L504 262 L520 248 L552 249 L574 264 L592 288 L578 283 L569 270 L549 258 L522 257 L508 268 L496 270 Z',LINE))
-s.append(P('M526 291 L548 293 L570 287','none',LINE,2.6))
-s.append(P('M622 302 L636 293 L656 298 L670 312 L678 326 L652 325 L634 316 Z','#f4ece4'))
-s.append(P('M638 294 L656 299 C664 306 664 317 658 325 L646 323 C637 316 634 304 638 294 Z','#4a2a1a'))
-s.append(P('M644 298 L655 301 C659 307 659 314 655 319 L648 318 C643 312 642 304 644 298 Z','#160b07'))
-s.append(P('M640 300 L649 298 L648 306 L641 307 Z','#ffffff'))
-s.append(P('M610 302 L624 298 L638 287 L660 292 L676 308 L690 332 L678 325 L668 312 L655 299 L638 295 L626 303 L616 307 Z',LINE))
-s.append(P('M646 328 L662 331 L676 327','none',LINE,2.4))
-# heavy lids: cool rather than wide-eyed
-s.append(P('M500 266 L516 250 L556 251 L578 268 L582 277 L566 271 L548 265 L524 263 L510 270 Z',SKIN))
-s.append(P('M496 268 L510 268 L524 260 L550 262 L570 271 L590 289 L576 283 L566 275 L548 269 L524 268 L510 273 L500 274 Z',LINE))
-s.append(P('M510 256 C526 248 550 250 566 261','none',DARK,2.6))
-s.append(P('M619 302 L636 291 L660 295 L676 310 L680 321 L666 312 L654 305 L638 302 L626 307 Z',SKIN))
-s.append(P('M612 304 L628 304 L640 299 L656 302 L668 311 L686 330 L674 325 L664 317 L653 309 L639 307 L628 310 L618 309 Z',LINE))
-s.append(P('M626 290 C642 282 660 286 674 299','none',DARK,2.4))
-
 # nose: just the tip, one small hard shadow
 s.append(P('M604 328 L614 344 L601 349','none',LINE,2.8))
 s.append(P('M601 349 L592 346 L605 332 L612 343 Z',SHADE))
-# mouth: a small closed line, slightly crooked, with a shadow under the lip
-s.append(P('M556 384 L566 381 L580 382 L604 385 L617 394','none',LINE,3.4))
-s.append(P('M552 388 L556 384','none',LINE,2.6))
-s.append(P('M575 401 L590 405 L604 401 L594 409 L582 408 Z',SHADE))
-# brows: straight, angled, confident
-s.append(P('M492 238 L512 226 L546 229 L594 250 L596 259 L546 241 L514 238 L496 246 Z',LINE))
-s.append(P('M622 264 L648 264 L690 284 L694 295 L648 275 L628 276 Z',LINE))
-
 # ---- hair over the face ----
 # left side: covers the temple, sweeps back over the ear, ends in a pointed sideburn
 s.append(P('M326 300 C322 200 400 130 505 120 C515 140 512 175 500 200 C494 215 494 228 486 240 C484 232 482 232 478 238 C470 262 456 272 448 290 C446 282 444 282 442 284 '
@@ -218,6 +188,36 @@ for d in ['M352 240 L386 188 L404 196 L372 232 L388 226 L366 262 Z','M420 176 L4
           'M580 142 L622 154 L614 164 L652 172 L676 204 L640 182 L646 196 Z','M690 232 L722 262 L712 266 L732 296 L702 272 Z']:
     s.append(P(d,H3))
 
+# ---- eyes, brows and mouth ----
+# One eye is drawn flat, then placed twice: mirrored and slightly narrowed for the far side.
+# Everything shares the head's tilt, so the features stay level with each other.
+TILT = 19
+def at(x, y, turn=TILT, sx=1, sy=1): return f'translate({x} {y}) rotate({turn}) scale({sx} {sy})'
+def group(transform, *items): return f'<g transform="{transform}">' + ''.join(items) + '</g>'
+
+WHITE_OF_EYE = 'M-34 3 C-24 -11 10 -14 34 1 C18 12 -16 14 -34 3 Z'
+s.append(f'<clipPath id="eye"><path d="{WHITE_OF_EYE}"/></clipPath>')
+for (x, y, mirror, width) in ((538, 270, 1, 1.0), (649, 308, -1, .84)):
+    place = at(x, y, sx=mirror * width)
+    s.append(group(place,
+        P(WHITE_OF_EYE, '#f6eee6'),
+        '<g clip-path="url(#eye)"><ellipse cx="1" cy="0" rx="13" ry="13.5" fill="#54301d"/><circle cx="1" cy="1" r="6.5" fill="#150a06"/>'
+        '<path d="M-36 -18 L36 -18 L36 -5 L-36 -3 Z" fill="#2a140c" opacity=".35"/></g>',
+        P('M-34 3 C-24 -11 10 -14 34 1 L34 -1 C10 -5 -20 -4 -33 3 Z', SKIN),
+        P('M-42 2 C-30 -16 12 -18 36 -1 L40 5 L30 2 C10 -5 -20 -4 -33 5 Z', LINE),
+        P('M-22 12 C-6 15 12 13 26 6', 'none', LINE, 2.4),
+        P('M-28 -18 C-10 -25 14 -24 30 -12', 'none', DARK, 2.4),
+        P('M-44 -37 C-20 -47 8 -45 40 -33 L39 -26 C8 -35 -20 -37 -43 -29 Z', '#1f1514')))
+    # the catch-light is not mirrored: both eyes are lit from the same side
+    s.append(group(at(x, y), '<circle cx="-5" cy="-3" r="3.6" fill="#fff"/>'))
+# a flat, unimpressed mouth: level with the eyes, corners neither up nor down
+s.append(group(at(580, 387, 13),
+    P('M-30 1 C-20 -4 -11 -12 -4 -9 L0 -7 L4 -9 C11 -12 20 -4 30 1 C16 -1 6 1 0 0 C-6 1 -16 -1 -30 1 Z', '#9a5c45'),
+    P('M-24 3 C-10 1 10 1 24 3 C16 14 -14 15 -24 3 Z', '#b9775b'),
+    P('M-31 1 C-20 -2 -8 1 0 0 C8 1 20 -2 31 1', 'none', LINE, 3.2),
+    P('M-13 19 C-5 16 7 16 14 19 C6 23 -5 23 -13 19 Z', SHADE),
+    P('M-10 6 C-5 5 0 5 3 6', 'none', '#e9b59a', 2.4)))
+
 # ---- glasses: fine gold wire with a shadow line ----
 frames=['M497 233 L540 228 L577 241 L598 272 L591 297 L566 318 L533 312 L505 296 L490 262 Z',
         'M618 271 L649 266 L690 281 L713 312 L707 338 L681 352 L652 347 L630 328 L616 298 Z']
@@ -243,10 +243,6 @@ s.append(P('M596 268 Q610 262 617 280 M492 250 L470 250 L400 316','none',LINE,6.
 s.append(P('M596 268 Q610 262 617 280 M492 250 L470 250 L400 316','none','#f1dfae',3))
 s.append(P('M504 262 L522 240 L532 240 L510 280 Z M628 298 L642 276 L650 277 L632 308 Z','#ffffff',extra=' opacity=".22"'))
 
-# brows show through the fringe, as the series draws them
-s.append(P('M494 240 L512 229 L544 231 L590 250 L592 257 L544 242 L514 240 L497 247 Z','#3b2a28'))
-s.append(P('M624 265 L648 265 L688 285 L692 294 L647 276 L629 277 Z','#3b2a28'))
-
 # ---- beret ----
 s.append(P(CAP.replace('Z','')+' C280 345 215 335 205 300 Z',GOWN,INK,7))
 s.append(P('M250 215 C330 180 420 140 520 130 C600 122 680 150 730 200 L690 200 L600 140 L470 150 L380 230 L300 300 L245 340 C225 300 230 245 250 215 Z',FOLD))
@@ -269,5 +265,5 @@ import re
 def white(e):
     e=re.sub(r' (fill|stroke|stroke-width|stroke-linejoin|stroke-linecap)="[^"]*"','',e)
     return e[:-2]+' fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>'
-s=[white(e) for e in s if 'fill="none"' not in e]+s
+s=[white(e) for e in s if e.startswith(('<path', '<ellipse', '<circle')) and 'fill="none"' not in e]+s
 open(Path(__file__).resolve().parents[2] / 'src' / 'avatar.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -20 1064 1556" width="1064" height="1556"><view id="face" viewBox="300 110 450 450"/>'+''.join(s)+'</svg>')
