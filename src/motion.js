@@ -15,10 +15,9 @@ export function jitter(selector) {
   })
 }
 
-// The masked figure bobs and blinks.
+// The avatar bobs gently.
 export function idleFigure() {
   gsap.to('.silhouette', { y: -12, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-  gsap.to('.eyes', { scaleY: 0.05, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: -1, repeatDelay: 2.2 })
 }
 
 // Sends everything except `keep` off the page, then calls `done`.

@@ -4,7 +4,7 @@ import { profile } from '../data.js'
 import { sections } from '../sections.js'
 import { Badge } from '../components/Icon.jsx'
 import Lettering from '../components/Lettering.jsx'
-import Silhouette from '../components/Silhouette.jsx'
+import Avatar from '../components/Avatar.jsx'
 import { jitter, idleFigure, arrive } from '../motion.js'
 
 export default function Menu({ initial, morph }) {
@@ -85,7 +85,7 @@ export default function Menu({ initial, morph }) {
         </ul>
       </nav>
 
-      <Silhouette />
+      <Avatar />
       <p className="hint">{profile.tagline}</p>
     </main>
   )

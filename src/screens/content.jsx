@@ -1,13 +1,14 @@
 import { profile, skills, projects, experience, contacts, cv } from '../data.js'
 import Icon, { Badge } from '../components/Icon.jsx'
 import TechLogo from '../components/TechLogo.jsx'
-import Silhouette from '../components/Silhouette.jsx'
+import avatar from '../avatar.svg'
+import Avatar from '../components/Avatar.jsx'
 
 export function About() {
   return (
     <div className="about">
       <div className="portrait reveal">
-        <Silhouette />
+        <Avatar />
       </div>
       <div>
         {profile.about.map((p) => (
@@ -97,15 +98,9 @@ export function Experience() {
   )
 }
 
-// The masked face used as a chat icon.
+// The avatar's face, used as a chat icon.
 function Face() {
-  return (
-    <svg className="face" viewBox="0 0 60 60" aria-hidden="true">
-      <path fill="#f7941d" d="M8 2h52l-8 56H0Z" />
-      <path fill="#0b0b0b" d="M30 6 48 16l3 26-10 18H18L9 42l3-26Z" />
-      <path fill="#fff" d="m13 26 14 2 3 3 3-3 14-2-3 11-9 1-5-3-5 3-9-1Z" />
-    </svg>
-  )
+  return <img className="face" src={`${avatar}#face`} alt="" />
 }
 
 // A phone chat, the way the game delivers messages.
