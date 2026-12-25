@@ -67,7 +67,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .subtitle { display: inline-block; margin-top: .5rem; padding: 0 1rem; background: var(--red); border: var(--edge); font: 400 1.1rem/1.6 var(--display); text-transform: uppercase; letter-spacing: .08em; }
 
 /* The one panel: black, white edge, red drop. Every box on the site uses it. */
-.panel, .facts div, .chip, .project, .when, .phone, .screen-nav a { background: var(--black); color: var(--white); border: var(--edge); box-shadow: var(--drop); }
+.panel, .chip, .project, .when, .phone, .screen-nav a { background: var(--black); color: var(--white); border: var(--edge); box-shadow: var(--drop); }
 
 .screen-nav { margin-top: auto; display: flex; justify-content: space-between; gap: 1rem; }
 .screen-nav a { white-space: nowrap; font: 400 1.3rem var(--display); text-transform: uppercase; padding: .3rem 1.25rem; rotate: var(--tilt); }
@@ -77,10 +77,6 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; align-items: start; }
 .about .silhouette { max-width: 300px; background: var(--red); border: var(--edge); box-shadow: 10px 10px 0 var(--black); rotate: var(--tilt); }
 .about .silhouette .insignia { overflow: hidden; }
-.facts { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.facts div { padding: .4rem 1.25rem; rotate: var(--tilt); }
-.facts dt { color: var(--red); text-transform: uppercase; }
-.facts dd { font: 400 1.4rem var(--display); }
 
 .dialogue { position: relative; margin: 1.2rem 0 1.6rem; padding: 1.2rem 2rem 1rem 2.4rem; isolation: isolate; }
 .dialogue::before, .dialogue::after { content: ''; position: absolute; z-index: -1; clip-path: polygon(0 45%, 5% 38%, 3% 6%, 100% 0, 96% 100%, 4% 90%, 6% 56%); }
@@ -341,7 +337,7 @@ a.project:hover, a.project:focus-visible { background: var(--white); color: var(
 .scratches path { vector-effect: non-scaling-stroke; }
 /* One small noise tile, repeated over everything like a photocopy. It never moves. */
 .grain { position: fixed; inset: 0; z-index: 25; pointer-events: none; opacity: .3; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.panel, .project, .phone, .facts div { position: relative; isolation: isolate; }
+.panel, .project, .phone { position: relative; isolation: isolate; }
 .panel::before, .project::before, .phone::before { content: ''; position: absolute; right: 0; top: 0; z-index: -1; width: 45%; height: 70%; background: radial-gradient(circle, var(--red) 30%, transparent 33%) 0 0 / 9px 9px; mask: linear-gradient(225deg, #000, transparent 62%); }
 .panel::after, .project::after, .phone::after { content: ''; position: absolute; top: -.8rem; left: -1.1rem; width: 4.6rem; height: 1.3rem; rotate: -38deg; background: #e9e4d8d9; clip-path: polygon(0 12%, 8% 0, 14% 15%, 92% 4%, 100% 22%, 93% 48%, 100% 76%, 90% 100%, 12% 88%, 3% 100%, 7% 55%); }
 a.project:hover::before { opacity: .4; }

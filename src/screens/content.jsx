@@ -17,14 +17,6 @@ export function About() {
             <p>{p}</p>
           </div>
         ))}
-        <dl className="facts">
-          {profile.facts.map(([k, v]) => (
-            <div key={k} className="reveal float">
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </div>
   )

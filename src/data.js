@@ -7,12 +7,6 @@ export const profile = {
     'I build the back-end systems nobody notices until they break: mostly .NET services, with Angular up front.',
     'Computer science graduate, working since 2024 on messaging reliability, .NET upgrades, API security and reporting.',
   ],
-  facts: [
-    ['Working since', '2024'],
-    ['Services migrated', '29'],
-    ['Queues moved', '34'],
-    ['Degree', 'Computer Science'],
-  ],
 }
 
 // The Projects section stays hidden while this list is empty. Leave out `link` for private code.
