@@ -122,8 +122,8 @@ export default function Stars({ screen }) {
     redraw.current = draw
 
     const resize = () => {
-      // Flat shapes don't need full retina resolution, and fewer pixels are cheaper.
-      const scale = Math.min(window.devicePixelRatio, 1.25)
+      // Full screen resolution, up to 2x, so the star edges stay sharp.
+      const scale = Math.min(window.devicePixelRatio, 2)
       el.width = el.clientWidth * scale
       el.height = el.clientHeight * scale
       gl.viewport(0, 0, el.width, el.height)

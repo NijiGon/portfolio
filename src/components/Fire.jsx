@@ -37,7 +37,11 @@ const call = ([x, y, dx, dy, length, width, phase], i) => {
 }
 
 const fragment = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 varying vec2 p;
 uniform float time, soft; // soft: one screen pixel, in drawing units
 
@@ -120,14 +124,17 @@ export default function Fire() {
     host.current.append(canvas)
     host.current.parentElement.classList.add('on-fire')
 
-    // One canvas pixel per screen pixel, so the edges stay crisp. Capped for very dense screens.
+    // Drawn at twice the size or more and scaled down by the browser, so edges stay crisp.
     const size = () => {
-      const width = Math.min(1600, Math.round(host.current.clientWidth * Math.min(window.devicePixelRatio, 2)))
+      const css = host.current.clientWidth
+      const dpr = window.devicePixelRatio
+      const width = Math.min(2400, Math.round(css * Math.min(Math.max(dpr, 2), 3)))
       if (width && width !== canvas.width) {
         canvas.width = width
         canvas.height = Math.round((width * VIEW.height) / VIEW.width)
         gl.viewport(0, 0, canvas.width, canvas.height)
-        gl.uniform1f(soft, VIEW.width / width)
+        // Edges soften over about one screen pixel.
+        gl.uniform1f(soft, (0.6 * VIEW.width) / Math.min(width, css * dpr))
       }
     }
     const draw = (seconds) => {
