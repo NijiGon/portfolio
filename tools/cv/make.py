@@ -41,9 +41,8 @@ details = [x for x in (EMAIL, PHONE) if x] + [link(c['href']) for c in data['con
 story.append(Paragraph(' | '.join(details), body))
 
 story += [p('SUMMARY', heading), p(
-    'Software developer working professionally since 2024 on back-end and platform systems: '
-    '.NET services, RabbitMQ messaging, PDF reporting, workflow engines and Angular front ends. '
-    'More than 180 merged pull requests at work.')]
+    'Software developer building back-end and platform systems since 2024, mainly in .NET with Angular front ends. '
+    'Focused on messaging reliability, system modernisation and API security, with 180+ merged pull requests at work.')]
 
 story.append(p('SKILLS', heading))
 for label, items in [
@@ -58,7 +57,7 @@ for label, items in [
 story.append(p('EXPERIENCE', heading))
 role = data['experience'][0]
 story.append(p(f'{role["title"]} | 2024 - Present', job))
-story += [b(point['text']) for point in role['points']]
+story += [Paragraph(f"<b>{escape(point['title'])}:</b> {escape(point['text'])}", bullet, bulletText='\u2022') for point in role['points']]
 
 story.append(p('PROJECTS', heading))
 for project in data['projects']:

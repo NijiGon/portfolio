@@ -113,11 +113,11 @@ export function Contact() {
       <ul>
         <li className="message">
           <Face />
-          <p>Got something that needs doing?</p>
+          <p>Hiring, or got a system that needs fixing?</p>
         </li>
         <li className="message">
           <Face />
-          <p>Find me here.</p>
+          <p>Here is where to find me.</p>
         </li>
         {contacts.map((c) => (
           <li key={c.label} className="message">
