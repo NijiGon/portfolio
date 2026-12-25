@@ -6,10 +6,8 @@
   --tilt: -4deg;
   --edge: 3px solid var(--white);
   --drop: 8px 8px 0 var(--red);
-  --display: 'P5Hatty', 'Anton', Impact, sans-serif;
+  --display: 'Anton', Impact, sans-serif;
 }
-/* Fan-made game lettering, used everywhere. See src/fonts/README.md. */
-@font-face { font-family: 'P5Hatty'; src: url('./fonts/p5hatty.woff2') format('woff2'); font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 /* clip, on both: content sliding in from off-screen must never widen the page (phones zoom out to fit it) */
@@ -37,21 +35,11 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 
 /* Cut-out lettering */
 .title { display: inline-block; }
-.ransom .word { display: inline-block; margin-right: .3em; white-space: nowrap; }
-/* Straight-edged blocks, packed tight. Each is only slightly out of square. */
-.letter { display: inline-block; line-height: 1; padding: .08em .12em .06em; margin: 0 -.02em; min-width: .72em; text-align: center; }
-.letter.v0 { background: var(--black); color: var(--white); box-shadow: 0 0 0 .05em var(--white); }
-.letter.v1 { background: var(--white); color: var(--black); box-shadow: 0 0 0 .05em var(--black); }
-.letter.v2 { background: var(--red); color: var(--white); box-shadow: 0 0 0 .05em var(--black); position: relative; z-index: 1; }
-.letter.b0 { clip-path: polygon(-6% -2%, 106% -6%, 103% 104%, -4% 100%); }
-.letter.b1 { clip-path: polygon(-3% -6%, 104% 0, 106% 100%, -6% 106%); }
-.letter.b2 { clip-path: polygon(-6% -6%, 101% -3%, 106% 106%, 0 101%); }
-.letter.b3 { clip-path: polygon(0 -4%, 106% -6%, 100% 106%, -6% 102%); }
-/* The mixed faces: Times, a Clarendon-like slab, a Futura-like geometric and the game lettering */
-.f0 { font-family: 'Tinos', 'Times New Roman', serif; font-weight: 700; }
-.f1 { font-family: 'Alfa Slab One', var(--display); font-weight: 400; }
-.f2 { font-family: 'Jost', Futura, sans-serif; font-weight: 900; }
-.f3 { font-family: var(--display); font-weight: 400; }
+.lettering { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .04em .1em; }
+.word-art { display: block; overflow: visible; }
+.word-art .back, .word-art .edge { fill: var(--black); }
+.word-art .face { fill: var(--face, var(--white)); }
+.plain-word { font-family: var(--display); text-transform: uppercase; }
 
 /* Menu */
 .menu-screen { min-height: 100svh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1rem, 3vh, 3rem) clamp(1.25rem, 4vw, 3rem) 1rem; }
@@ -61,14 +49,11 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .menu li { margin-left: calc(var(--i) * clamp(.4rem, 2vw, 2rem)); rotate: var(--tilt); }
 .menu a { position: relative; display: inline-flex; align-items: center; gap: .9rem; padding: 0 1.5rem 0 .75rem; text-transform: uppercase; }
 .label { display: inline-block; white-space: nowrap; font: 400 clamp(2.2rem, 6.6vh, 4.8rem)/1.14 var(--display); }
-.cut { display: inline-block; margin-inline: -.01em; line-height: 1; text-transform: none; -webkit-text-stroke: .16em var(--black); paint-order: stroke fill; }
-.gap { display: inline-block; width: .3em; }
 .plain { font-size: 1.05rem; background: var(--black); color: var(--white); padding: 0 .5rem; }
 .slash { position: absolute; inset: 6% -1rem 6% -1.2rem; z-index: -1; transform-origin: left; visibility: hidden; background: var(--white); clip-path: polygon(0 14%, 100% 0, 95% 100%, 2% 86%); filter: drop-shadow(8px 8px 0 var(--red)); }
 .menu a.active { color: var(--black); }
 .menu a.active .slash { visibility: visible; }
-.menu a.active .cut { -webkit-text-stroke: 0; margin-inline: .02em; }
-.silhouette { display: block; width: 100%; }
+.menu a.active .silhouette { display: block; width: 100%; }
 .silhouette svg { display: block; width: 100%; overflow: visible; }
 .shadow { display: none; }
 .menu-screen > .silhouette { position: absolute; left: 74%; translate: -50% 0; bottom: 0; width: min(34vw, 500px, 74vh); }
@@ -149,7 +134,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 .motion { cursor: pointer; padding-left: .6rem; }
 
 /* Give the larger moving things their own GPU layer. Too many layers cost more than they save. */
-.title, .label, .tape > div, .silhouette, .wedge, .letter, .float, .hero-role, .menu li { will-change: transform; }
+.title, .label, .tape > div, .silhouette, .wedge, .word-art, .float, .hero-role, .menu li { will-change: transform; }
 
 /* Small screens, upright or sideways: the date and Motion button form a top bar that scrolls
    away with the page, so nothing floats over the content. */
@@ -233,8 +218,7 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 }
 
 /* Room for the oversized, uneven letters */
-.ransom .word { margin-block: .06em; }
-.hero-role { margin-top: 1.6rem; }
+.hero-role { margin-top: 2.1rem; }
 .screen .subtitle { margin-top: 1.3rem; }
 @media (max-width: 700px), (max-height: 500px) {
   .menu-screen { padding-top: 4.1rem; }
@@ -242,4 +226,42 @@ h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 }
 @media (max-height: 500px) and (min-width: 701px) {
   .hero-role { margin-top: 1.1rem; }
+}
+
+/* Lettering sizes: font-size is the height of one capital */
+.hero-name { font-size: clamp(2rem, min(4.6vw, 8vh), 4.2rem); max-width: none; }
+.hero-name .lettering { flex-direction: column; align-items: flex-start; }
+.screen h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+.label { font-size: clamp(1.6rem, 4.4vh, 3.1rem); line-height: 1; }
+.label .lettering { flex-wrap: nowrap; }
+.menu a.active .label { --face: var(--red); }
+.menu a { padding-block: .1rem; }
+@media (max-width: 700px) {
+  .hero-name { font-size: min(12vw, 3.2rem); }
+  .label { font-size: min(6.4vw, 1.8rem); }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  .hero-name { font-size: 1.8rem; }
+  .hero-name .lettering { flex-direction: row; }
+  .label { font-size: min(6.5vh, 1.5rem); }
+  .screen h1 { font-size: 2.3rem; }
+}
+@media (max-width: 700px) {
+  .hero-name { font-size: min(9.6vw, 2.7rem); }
+  .label { font-size: min(5.6vw, 1.55rem); }
+  .hero-role { margin-top: 1.3rem; }
+  .plain { font-size: .85rem; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .hero-name { font-size: 2.2rem; }
+  .label { font-size: 1.3rem; }
+}
+@media (max-width: 360px) {
+  .label { font-size: 1.1rem; }
+  .plain { font-size: .75rem; }
+  .menu li { margin-left: calc(var(--i) * .15rem); }
+  .menu-screen > .silhouette { min-height: 70px; }
+}
+@media (max-width: 360px) {
+  .hero-name { font-size: 2.05rem; }
 }

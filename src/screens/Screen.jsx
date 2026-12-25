@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { sections } from '../sections.js'
-import Ransom from '../components/Ransom.jsx'
+import Lettering from '../components/Lettering.jsx'
 import { jitter, idleFigure, arrive } from '../motion.js'
 import { About, Skills, Projects, Experience, Contact } from './content.jsx'
 
@@ -35,7 +35,7 @@ export default function Screen({ id, morph }) {
         }, '-=0.15')
         .from('.screen-nav a', { y: 60, opacity: 0, duration: 0.35, ease: 'power3.out', stagger: 0.06 }, '-=0.35')
 
-      jitter('h1 .letter')
+      jitter('h1 .word-art')
       // Everything keeps breathing after it lands. Uses y and rotation so it never fights the entrance.
       gsap.utils.toArray('.float').forEach((el, i) => {
         gsap.to(el, {
@@ -61,7 +61,7 @@ export default function Screen({ id, morph }) {
       <header>
         <h1 ref={heading} tabIndex={-1}>
           <span className="title" data-morph={id}>
-            <Ransom text={section.label} />
+            <Lettering text={section.label} />
           </span>
         </h1>
         <p className="subtitle">{section.plain}</p>
