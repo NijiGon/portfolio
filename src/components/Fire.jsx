@@ -44,6 +44,9 @@ precision mediump float;
 #endif
 varying vec2 p;
 uniform float time, soft; // soft: one screen pixel, in drawing units
+// Wave phases, wrapped to one turn on the CPU. Phones may run shaders at low precision, where
+// a big running clock mixed with a pixel's position rounds neighbours together into blocks.
+uniform vec4 wave;
 
 float hash(float n) { return fract(sin(n * 91.345) * 43758.5453); }
 float wobble(float t) { float i = floor(t), f = fract(t); return mix(hash(i), hash(i + 1.0), f * f * (3.0 - 2.0 * f)); }
@@ -59,7 +62,7 @@ float tongue(vec2 base, vec2 dir, float len, float width, float phase) {
   along = dot(rel, dir);
   float across = dot(rel, vec2(-dir.y, dir.x));
   // Waves travel from root to tip.
-  across += sin(s * 8.0 - time * 11.0 + phase) * 26.0 * s + sin(s * 17.0 - time * 17.0 + phase * 2.0) * 9.0 * s;
+  across += sin(s * 8.0 - wave.x + phase) * 26.0 * s + sin(s * 17.0 - wave.y + phase * 2.0) * 9.0 * s;
   if (along < 0.0) return width - length(vec2(across, along));
   float w = width * pow(max(0.0, 1.0 - along / reach), 0.85);
   return along > reach ? -length(vec2(across, along - reach)) : w - abs(across);
@@ -68,7 +71,7 @@ float tongue(vec2 base, vec2 dir, float len, float width, float phase) {
 // Small diamonds of flame that break off and rise.
 float flamelet(float k) {
   float life = fract(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0));
-  vec2 c = vec2(120.0 + 420.0 * hash(k + floor(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0))), 190.0 - 340.0 * life);
+  vec2 c = vec2(120.0 + 420.0 * hash(k + floor(time * (0.75 + 0.35 * hash(k)) + hash(k + 3.0))), 190.0 - 210.0 * life);
   c.x += sin(life * 9.0 + k) * 18.0 + life * 60.0;
   vec2 d = abs(p - c);
   return (1.0 - life) * 17.0 - (d.x + d.y * 0.45);
@@ -80,7 +83,7 @@ void main() {
   // The body of the fire, behind the face, with a rippling edge.
   vec2 q = p - vec2(295.0, 362.0);
   float a = atan(q.y, q.x);
-  float ripple = sin(a * 9.0 + time * 7.0) * 9.0 + sin(a * 15.0 - time * 10.0) * 6.0;
+  float ripple = sin(a * 9.0 + wave.z) * 9.0 + sin(a * 15.0 - wave.w) * 6.0;
   float outer = (1.0 - length(q / vec2(178.0, 130.0))) * 130.0 + ripple;
   float inner = (1.0 - length((q - vec2(-6.0, 16.0)) / vec2(108.0, 74.0))) * 74.0 + ripple;
   ${tongues.map(call).join('')}
@@ -120,6 +123,7 @@ export default function Fire() {
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0)
     const time = gl.getUniformLocation(program, 'time')
     const soft = gl.getUniformLocation(program, 'soft')
+    const wave = gl.getUniformLocation(program, 'wave')
 
     host.current.append(canvas)
     host.current.parentElement.classList.add('on-fire')
@@ -140,6 +144,7 @@ export default function Fire() {
     const draw = (seconds) => {
       size()
       gl.uniform1f(time, seconds % 600)
+      gl.uniform4f(wave, ...[11, 17, 7, 10].map((speed) => (seconds * speed) % (2 * Math.PI)))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     gsap.ticker.add(draw)
