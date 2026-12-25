@@ -93,6 +93,7 @@ export default function App() {
         )}
       </div>
       <DateStamp />
+      <div className="grain" aria-hidden="true" />
       <Prompts inMenu={view.id === 'menu'} />
     </div>
   )

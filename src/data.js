@@ -9,17 +9,45 @@ export const profile = {
   ],
   facts: [
     ['Working since', '2024'],
+    ['Merged pull requests at work', '180+'],
     ['Degree', 'Computer Science'],
   ],
 }
 
 // The Projects section stays hidden while this list is empty. Leave out `link` for private code.
 export const projects = [
-  { name: 'Beri Barang', summary: 'Back end for a goods-donation platform: collection centres, donated items, events and approvals.', tech: ['NestJS', 'TypeScript', 'Prisma'] },
-  { name: 'Cerulean', summary: 'Attendance app with face liveness checks, location fencing and exportable reports.', tech: ['Node.js', 'Express', 'Prisma'] },
-  { name: 'Quizzle', summary: 'Study materials by category, with quizzes, retakes and a profile.', tech: ['Laravel', 'PHP', 'htmx'], link: 'https://github.com/NijiGon/quizzle' },
-  { name: 'Net Tools MCP', summary: 'Network diagnostic tools that AI assistants can call.', tech: ['TypeScript', 'MCP', 'Docker'] },
-  { name: 'E-Grocery', summary: 'Online grocery shop with accounts, a cart and a language switch.', tech: ['Laravel', 'PHP'], link: 'https://github.com/NijiGon/e-grocery' },
+  {
+    name: 'Beri Barang',
+    icon: 'heart',
+    summary: 'NestJS back end for donating goods: sign-in with Google, roles and permissions, collection centres and their events, donated items, approval steps, email and notifications.',
+    tech: ['NestJS', 'Prisma', 'BullMQ', 'Firebase', 'Docker'],
+  },
+  {
+    name: 'Cerulean',
+    icon: 'eye',
+    summary: 'Attendance inside Microsoft Teams: single sign-on, face liveness and matching, a geofence check, photo metadata and Excel reports.',
+    tech: ['Node.js', 'Express', 'Prisma', 'Azure AD'],
+  },
+  {
+    name: 'Quizzle',
+    icon: 'book',
+    summary: 'Study app: materials grouped by category, quizzes that remember your mistakes, retakes and Google sign-in.',
+    tech: ['Laravel', 'PHP', 'htmx'],
+    link: 'https://github.com/NijiGon/quizzle',
+  },
+  {
+    name: 'Net Tools MCP',
+    icon: 'network',
+    summary: 'A Model Context Protocol server giving AI assistants nine network tools, including ping, nslookup, traceroute, whois, curl and ssh.',
+    tech: ['TypeScript', 'MCP', 'Express', 'Docker'],
+  },
+  {
+    name: 'E-Grocery',
+    icon: 'cart',
+    summary: 'Grocery shop with accounts and roles, a cart, profile photo uploads and a two-language interface.',
+    tech: ['Laravel', 'PHP', 'Bootstrap'],
+    link: 'https://github.com/NijiGon/e-grocery',
+  },
 ]
 
 // core: true makes a skill big and loud
@@ -46,14 +74,19 @@ export const experience = [
     when: '2024 – Now',
     title: 'Software Developer',
     points: [
-      'Built reporting features: template editors, PDF output and a Java report engine integration.',
-      'Made message processing more reliable with retries, duplicate handling and reworked batch jobs.',
-      'Closed security gaps, including missing authentication, SQL injection and vulnerable packages.',
-      'Upgraded services and front ends to .NET 10 and Angular 21.',
-      'Worked on an internal invoice and payment-request app in PHP.',
+      { icon: 'queue', title: 'Message queues', text: 'Moved RabbitMQ consumers and scheduled batch jobs in more than 20 back-end services off standalone processes into hosted handlers, removing single points of failure.' },
+      { icon: 'bolt', title: 'Reliability', text: 'Built message de-duplication backed by a unique index, database-stored retry counts and separate retry and delivery limits into shared .NET libraries.' },
+      { icon: 'report', title: 'PDF reporting', text: 'Built dynamic report templates: header, footer and table editors, data mappings, conditional columns and a JasperReports engine integration.' },
+      { icon: 'upgrade', title: 'Upgrades', text: 'Ported .NET 6 services to .NET 10 and EF Core 10, replaced the removed BinaryFormatter with a byte-compatible serializer, and moved front ends to Angular 21.' },
+      { icon: 'flow', title: 'Workflows', text: 'Added custom approval flows and Camunda endpoints for signals and message correlation, so applications stopped calling the engine directly.' },
+      { icon: 'shield', title: 'Security', text: 'Hardened APIs with authentication and request validation, SQL injection prevention, an outbound request guard and patched packages.' },
+      { icon: 'receipt', title: 'Finance app', text: 'Worked on a PHP invoice and payment-request app: invoice copying, department management, PDF export fixes and Docker setup.' },
     ],
   },
-  { when: 'Degree', title: 'Computer Science', points: ['BINUS University'] },
+  { when: 'Degree', title: 'Computer Science', points: [{ icon: 'cap', title: 'BINUS University', text: 'Computer science graduate.' }] },
 ]
 
 export const contacts = [{ label: 'GitHub', value: 'github.com/NijiGon', href: 'https://github.com/NijiGon' }]
+
+// Built by tools/cv/make.py into public/.
+export const cv = './Matthew-Emmanuel-CV.pdf'

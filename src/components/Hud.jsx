@@ -1,5 +1,7 @@
 import { toggleMotion, still } from '../gsap.js'
 import art from '../date.json'
+import { cv } from '../data.js'
+import Icon from './Icon.jsx'
 
 const times = [[5, 'Late Night'], [11, 'Morning'], [15, 'Daytime'], [18, 'Afternoon'], [22, 'Evening'], [24, 'Late Night']]
 
@@ -88,6 +90,9 @@ export function Prompts({ inMenu }) {
       ) : (
         <a className="key" href="#/"><b>Esc</b> Back</a>
       )}
+      <a className="cv" href={cv} download>
+        <Icon name="download" /> CV
+      </a>
       <button type="button" className="motion" onClick={toggleMotion}>
         Motion: {still ? 'off' : 'on'}
       </button>

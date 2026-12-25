@@ -1,4 +1,6 @@
-import { profile, skills, projects, experience, contacts } from '../data.js'
+import { profile, skills, projects, experience, contacts, cv } from '../data.js'
+import Icon, { Badge } from '../components/Icon.jsx'
+import TechLogo from '../components/TechLogo.jsx'
 import Silhouette from '../components/Silhouette.jsx'
 
 export function About() {
@@ -33,6 +35,7 @@ export function Skills() {
       {skills.map((s, i) => (
         <li key={s.name} className="reveal">
           <span className={`float chip c${i % 3}${s.core ? ' core' : ''}`} style={{ '--tilt': `${((i * 37) % 17) - 8}deg` }}>
+            <TechLogo name={s.name} />
             {s.name}
             {s.core && <span className="sr-only"> (core skill)</span>}
           </span>
@@ -51,7 +54,10 @@ export function Projects() {
         return (
           <li key={p.name} className="reveal float">
             <Card className="project" {...(p.link && { href: p.link, target: '_blank', rel: 'noreferrer' })}>
-              <h2>{p.name}</h2>
+              <h2>
+                <Badge name={p.icon} />
+                {p.name}
+              </h2>
               <p>{p.summary}</p>
               <ul className="tags">
                 {p.tech.map((t) => <li key={t}>{t}</li>)}
@@ -74,7 +80,15 @@ export function Experience() {
           <div className="panel">
             <h2>{e.title}</h2>
             <ul className="points">
-              {e.points.map((point) => <li key={point}>{point}</li>)}
+              {e.points.map((point) => (
+                <li key={point.title}>
+                  <Badge name={point.icon} />
+                  <div>
+                    <h3>{point.title}</h3>
+                    <p>{point.text}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
         </li>
@@ -98,7 +112,9 @@ function Face() {
 export function Contact() {
   return (
     <div className="phone reveal">
-      <h2 className="phone-title">IM</h2>
+      <h2 className="phone-title">
+        <Icon name="chat" /> IM
+      </h2>
       <ul>
         <li className="message">
           <Face />
@@ -117,6 +133,15 @@ export function Contact() {
             </p>
           </li>
         ))}
+        <li className="message">
+          <Face />
+          <p>
+            My CV:{' '}
+            <a href={cv} download>
+              <Icon name="download" /> Download PDF
+            </a>
+          </p>
+        </li>
       </ul>
     </div>
   )

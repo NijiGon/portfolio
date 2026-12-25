@@ -2,11 +2,11 @@ import { projects } from './data.js'
 
 // id = URL hash, label = themed name, plain = what a recruiter would call it
 const all = [
-  { id: 'about', label: 'Profile', plain: 'About me' },
-  { id: 'skills', label: 'Stats', plain: 'Skills' },
-  { id: 'projects', label: 'Requests', plain: 'Projects' },
-  { id: 'experience', label: 'Record', plain: 'Experience' },
-  { id: 'contact', label: 'Calling Card', plain: 'Contact' },
+  { id: 'about', icon: 'mask', label: 'Profile', plain: 'About me' },
+  { id: 'skills', icon: 'bolt', label: 'Stats', plain: 'Skills' },
+  { id: 'projects', icon: 'folder', label: 'Requests', plain: 'Projects' },
+  { id: 'experience', icon: 'briefcase', label: 'Record', plain: 'Experience' },
+  { id: 'contact', icon: 'card', label: 'Calling Card', plain: 'Contact' },
 ]
 
 // No projects yet means no empty Projects screen.

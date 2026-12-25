@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { sections } from '../sections.js'
+import Icon from '../components/Icon.jsx'
 import Lettering from '../components/Lettering.jsx'
 import { jitter, idleFigure, arrive } from '../motion.js'
 import { About, Skills, Projects, Experience, Contact } from './content.jsx'
@@ -61,7 +62,10 @@ export default function Screen({ id, morph }) {
             <Lettering text={section.label} />
           </span>
         </h1>
-        <p className="subtitle">{section.plain}</p>
+        <p className="subtitle">
+          <Icon name={section.icon} />
+          {section.plain}
+        </p>
       </header>
       <Body />
       <nav className="screen-nav" aria-label="Screen">

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { profile } from '../data.js'
 import { sections } from '../sections.js'
+import { Badge } from '../components/Icon.jsx'
 import Lettering from '../components/Lettering.jsx'
 import Silhouette from '../components/Silhouette.jsx'
 import { jitter, idleFigure, arrive } from '../motion.js'
@@ -73,6 +74,7 @@ export default function Menu({ initial, morph }) {
                 onFocus={() => setActive(i)}
               >
                 <span className="slash" aria-hidden="true" />
+                <Badge name={s.icon} />
                 <span className="label" data-morph={s.id}>
                   <Lettering text={s.label} />
                 </span>

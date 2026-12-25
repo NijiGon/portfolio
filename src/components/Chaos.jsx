@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP, still } from '../gsap.js'
 import { shouts } from '../data.js'
 import Stars from './Stars.jsx'
+import Grit from './Grit.jsx'
 
 function Tape({ className }) {
   const words = [...shouts, ...shouts].map((w, i) => <span key={i}>{w} ★</span>)
@@ -74,6 +75,7 @@ export default function Chaos({ screen }) {
     <div ref={root} className="chaos" aria-hidden="true">
       <Stars screen={screen} />
       <div className="wedge" />
+      <Grit />
       <Tape className="bottom" />
     </div>
   )
