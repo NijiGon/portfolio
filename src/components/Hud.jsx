@@ -81,7 +81,7 @@ export function DateStamp() {
   )
 }
 
-export function Prompts({ inMenu }) {
+export function Prompts({ inMenu, touring, onGuide }) {
   return (
     <div className="prompts">
       <span className="key"><b>↵</b> Confirm</span>
@@ -93,6 +93,10 @@ export function Prompts({ inMenu }) {
       <a className="cv" href={cv} download>
         <Icon name="download" /> CV
       </a>
+      <button type="button" className="motion guide" onClick={onGuide} aria-pressed={touring} aria-label={`Guided tour: ${touring ? 'on' : 'off'}`}>
+        <span className="long">Guide: {touring ? 'on' : 'off'}</span>
+        <span className="short">?</span>
+      </button>
       <button type="button" className="motion" onClick={toggleMotion}>
         Motion: {still ? 'off' : 'on'}
       </button>

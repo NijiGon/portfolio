@@ -4,6 +4,7 @@ import { profile } from './data.js'
 import { sections } from './sections.js'
 import { leave, makeGhost } from './motion.js'
 import { DateStamp, Prompts } from './components/Hud.jsx'
+import Tour from './components/Tour.jsx'
 import Chaos from './components/Chaos.jsx'
 import Menu from './screens/Menu.jsx'
 import Screen from './screens/Screen.jsx'
@@ -21,6 +22,12 @@ export default function App() {
   const targetRef = useRef(target)
   const shownRef = useRef(target)
   const busy = useRef(false)
+  // The walkthrough runs on a first visit, and again whenever the Guide button asks.
+  const [tour, setTour] = useState(() => (localStorage.getItem('tour') === 'done' ? null : { fromStart: false }))
+  const closeTour = () => {
+    localStorage.setItem('tour', 'done')
+    setTour(null)
+  }
 
   useEffect(() => {
     const onHash = () => setTarget(fromHash())
@@ -94,7 +101,8 @@ export default function App() {
       </div>
       <DateStamp />
       <div className="grain" aria-hidden="true" />
-      <Prompts inMenu={view.id === 'menu'} />
+      <Prompts inMenu={view.id === 'menu'} touring={Boolean(tour)} onGuide={() => (tour ? closeTour() : setTour({ fromStart: true }))} />
+      {tour && <Tour screen={target} fromStart={tour.fromStart} onClose={closeTour} />}
     </div>
   )
 }

@@ -429,3 +429,85 @@ a.project:hover::before { opacity: .4; }
 
 /* The name and job title stay in front of the flames */
 .menu-screen > header { position: relative; z-index: 3; }
+
+/* Walkthrough: a talking portrait and a game dialogue box */
+.guide .short { display: none; }
+.guide[aria-pressed='true'] { background: var(--white); color: var(--black); border-color: var(--black); }
+.tour { position: fixed; z-index: 22; right: 1.25rem; bottom: 4rem; width: min(46vw, 660px); display: flex; align-items: flex-end; pointer-events: none; }
+.tour-face { width: 9.5rem; flex: none; margin: 0 -1.4rem -.6rem 0; position: relative; z-index: 2; }
+.tour-box { position: relative; isolation: isolate; flex: 1; min-width: 0; padding: 1.6rem 1.5rem .9rem 2.4rem; pointer-events: auto; rotate: -1deg; }
+.tour-box::before, .tour-box::after { content: ''; position: absolute; z-index: -1; clip-path: polygon(0 48%, 6% 40%, 4% 8%, 100% 0, 97% 100%, 3% 92%, 7% 60%); }
+.tour-box::before { inset: -6px -8px; background: var(--white); filter: none; }
+.tour-box::after { inset: 0; background: var(--black); }
+.tour-name { position: absolute; top: -1.2rem; left: 2.2rem; rotate: var(--tilt); background: var(--red); border: var(--edge); padding: 0 1.4rem; font: 400 1.3rem var(--display); text-transform: uppercase; }
+.tour p { line-height: 1.4; }
+.unsaid { visibility: hidden; }
+.tour-actions { display: flex; align-items: center; justify-content: flex-end; gap: .9rem; margin-top: .6rem; }
+.tour-count { margin-right: auto; color: var(--red); font: 400 1rem var(--display); }
+.tour-actions button { cursor: pointer; font: 400 1.05rem var(--display); text-transform: uppercase; color: var(--white); background: none; border: 0; padding: .4rem .3rem; }
+.tour-actions .tour-skip { text-decoration: underline; }
+.tour-actions .tour-next { background: var(--white); color: var(--black); padding: .35rem 1.1rem; rotate: var(--tilt); box-shadow: 4px 4px 0 var(--red); }
+/* The guide is the avatar while the tour is up, and pages get room to scroll clear of the box */
+.touring .menu-screen > .silhouette { visibility: hidden; }
+.touring .screen { padding-bottom: 20rem; }
+@media (max-width: 1100px) { .tour { width: min(92vw, 660px); } }
+@media (max-width: 700px) {
+  .guide .long { display: none; }
+  .guide .short { display: inline; }
+  .tour { left: .6rem; right: .9rem; width: auto; bottom: .8rem; font-size: 1.1rem; }
+  .tour-face { width: 5.6rem; margin: 0 -1.2rem 4.2rem -.3rem; }
+  .tour-box { padding: 1.5rem .9rem .7rem 1.6rem; }
+  .tour-name { left: 3.6rem; }
+  /* The menu makes room for the guide: the name stays on top, the commands sit above the box */
+  .touring .menu-screen > .silhouette { display: none; }
+  .touring .menu-screen { padding-bottom: 15rem; }
+  .touring .wedge { top: 33svh; }
+  .touring .screen { padding-bottom: 18rem; }
+}
+@media (max-width: 360px) {
+  .guide { padding-inline: .5rem; }
+}
+@media (max-height: 500px) {
+  .tour { bottom: .4rem; font-size: 1rem; width: min(70vw, 560px); left: auto; }
+  .tour-face { width: 5.5rem; }
+  .tour[data-screen='menu'] { width: 46vw; }
+}
+.tour-actions button, .tour-count { white-space: nowrap; }
+/* Wide screens: pages step aside so the guide never covers them */
+@media (min-width: 1101px) and (min-height: 501px) {
+  .tour { width: min(36vw, 520px); }
+  .touring .screen { margin: 0 min(38vw, 545px) 0 0; margin-left: auto; padding-bottom: 6rem; }
+}
+@media (max-width: 360px) {
+  .tour { font-size: 1rem; right: .7rem; }
+  .tour-face { width: 4.6rem; }
+  .tour-actions { gap: .5rem; }
+  .tour-actions button { font-size: .95rem; }
+  .tour-actions .tour-next { padding-inline: .7rem; }
+}
+@media (max-width: 700px) {
+  .touring .menu-screen > .hint { display: none; }
+  .touring .menu-screen { gap: .25rem; }
+  .touring .hero-name { font-size: 2.1rem; }
+  .touring .hero-role { margin-top: .9rem; font-size: 1.05rem; }
+  .touring .menu a { min-height: 1.85rem; }
+  .touring .label { font-size: 1.15rem; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .touring .menu-screen { padding-top: 4.2rem; }
+  .touring .menu-screen nav { padding-block: .5rem; }
+  .touring .hero-name { font-size: 1.8rem; }
+  .touring .hero-role { display: none; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .touring .menu-screen { padding-top: 5.2rem; }
+  .touring .wedge { top: 25svh; }
+}
+@media (max-width: 700px) and (max-height: 600px) {
+  .touring .menu-screen { padding-top: 3.9rem; }
+  .touring .hero-name { font-size: 1.45rem; }
+  .touring .menu a { min-height: 1.55rem; }
+  .touring .label { font-size: .95rem; }
+  .touring .menu-screen nav { padding-block: .25rem; }
+  .touring .date { width: 4.8rem; }
+}
