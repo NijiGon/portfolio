@@ -109,8 +109,40 @@ WORDS = {
     'Card': ('CaRD', 1, (), (0,), (1,)),
 }
 
+# The date stamp: digit and word shapes, combined in the browser for today's date.
+ANTON = TTFont(f'{B}anton/files/anton-latin-400-normal.woff')
+F['an'] = ANTON
+WEEKDAYS = ['SuNDaY', 'MoNDaY', 'TueSDaY', 'WeDNeSDaY', 'THuRSDaY', 'FRiDaY', 'SaTuRDaY']
+TIMES = ['Morning', 'Daytime', 'Afternoon', 'Evening', 'Late Night']
+
+
+def run(text, fk, gap):
+    """One line of shapes on a shared baseline, with its total width."""
+    x, out = 0, []
+    for ch in text:
+        if ch == ' ':
+            x += 30
+            continue
+        g = shape(ch, fk)
+        x0, _, x1, _ = g.bounds
+        out.append(path(affinity.translate(g, x - x0, 0)))
+        x += x1 - x0 + gap
+    return {'d': ''.join(out), 'w': round(x - gap, 1)}
+
+
+def date_art():
+    return {
+        'digits': [run(str(n), 'cl', 0) for n in range(10)],
+        'weekdays': [run(w, 'an', 6) for w in WEEKDAYS],
+        'times': {t: run(t, 'an', 5) for t in TIMES},
+    }
+
+
 if __name__ == '__main__':
     art = {name: word(*spec) for name, spec in WORDS.items()}
     out = ROOT / 'src' / 'lettering.json'
     out.write_text(json.dumps(art, separators=(',', ':')))
     print(f'{len(art)} words, {out.stat().st_size // 1024} kB')
+    date = ROOT / 'src' / 'date.json'
+    date.write_text(json.dumps(date_art(), separators=(',', ':')))
+    print(f'date stamp, {date.stat().st_size // 1024} kB')
