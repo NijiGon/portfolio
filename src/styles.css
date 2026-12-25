@@ -378,15 +378,14 @@ a.project:hover::before { opacity: .4; }
 }
 
 /* Avatar illustration */
-.silhouette img { display: block; width: 100%; }
+.silhouette svg { display: block; width: 100%; }
 .menu-screen > .silhouette { width: min(34vw, 500px, 64vh); }
-.menu-screen > .silhouette img { filter: drop-shadow(-14px 8px 0 var(--black)); }
 .about .silhouette { max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; }
-.about .silhouette img { height: 100%; object-fit: cover; object-position: top; }
+.about .silhouette svg { height: 100%; object-fit: cover; object-position: top; }
 .face { width: 3.4rem; height: 3.4rem; flex: none; background: #f7941d; border: 2px solid var(--white); rotate: -5deg; }
 @media (max-width: 700px) {
   .menu-screen > .silhouette { width: 100%; min-height: 120px; }
-  .menu-screen > .silhouette img { height: 100%; object-fit: contain; object-position: bottom; }
+  .menu-screen > .silhouette svg { height: 100%; object-fit: contain; object-position: bottom; }
   .about .silhouette { max-width: 240px; }
   .face { width: 2.6rem; height: 2.6rem; }
 }
@@ -396,12 +395,11 @@ a.project:hover::before { opacity: .4; }
 
 /* The avatar is a square insignia: no frame, no crop */
 .menu-screen > .silhouette { left: 74%; bottom: 14vh; width: min(34vw, 500px, 62vh); }
-.menu-screen > .silhouette img { filter: drop-shadow(-12px 10px 0 var(--black)); }
 .about .silhouette { max-width: 340px; aspect-ratio: 1; overflow: visible; background: none; border: 0; box-shadow: none; }
-.about .silhouette img { height: auto; object-fit: contain; }
+.about .silhouette svg { height: auto; object-fit: contain; }
 @media (max-width: 700px) {
   .menu-screen > .silhouette { width: 100%; }
-  .menu-screen > .silhouette img { height: 100%; object-fit: contain; object-position: center; }
+  .menu-screen > .silhouette svg { height: 100%; object-fit: contain; object-position: center; }
   .about .silhouette { max-width: 250px; }
 }
 .menu-screen > .silhouette { width: min(38vw, 560px, 68vh); bottom: 12vh; }
@@ -409,4 +407,11 @@ a.project:hover::before { opacity: .4; }
 @media (max-width: 700px) {
   .menu-screen > .silhouette { width: 100%; }
   .about .silhouette { max-width: 280px; }
+}
+
+/* Inline insignia: keep its drawing from being clipped while pieces fly */
+.silhouette svg { width: 100%; height: auto; overflow: visible; }
+@media (max-width: 700px) {
+  .menu-screen > .silhouette svg { height: 100%; }
+  .about .silhouette svg { height: auto; }
 }

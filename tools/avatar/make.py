@@ -60,22 +60,39 @@ SLASH = ['M214 358 L262 294 L270 304 L232 355 Z', 'M374 326 L418 270 L428 274 L3
 BOW = 'M292 470 L214 436 L232 472 L212 486 L240 494 L230 530 L294 492 L312 494 L380 520 L366 488 L394 478 L366 462 L382 424 L314 468 Z'
 BOW_KNOT = 'M284 462 L320 458 L326 496 L290 502 Z'
 
-art = [P(BACK, INK), P(RED_FLAME, RED), P(WHITE_FLAME, WHITE)]
-art += [P(e, WHITE) for e in EMBERS]
-art += [P(BERET, INK), P(CROWN, RED)] + [P(d, DEEP) for d in STREAKS] + [P(BRIM, WHITE)]
-art += [P(CORD, RED), P(TASSEL, RED), P(KNOT, WHITE)]
-for frame in FRAMES:
-    art.append(f'<path d="{frame}" fill="{INK}" stroke="{WHITE}" stroke-width="9" stroke-linejoin="miter"/>')
-art.append(f'<path d="{ARMS}" fill="{INK}" stroke="{WHITE}" stroke-width="5"/>')
-art += [P(d, RED) for d in GLASS] + [P(d, WHITE) for d in GLINTS] + [P(d, INK) for d in SLASH]
-art += [f'<path d="{BOW}" fill="{INK}" stroke="{WHITE}" stroke-width="8"/>', P(BOW_KNOT, RED)]
+# Every moving piece is a group with a class, which src/insignia.js animates.
+def G(name, *items):
+    return f'<g class="ins-{name}">' + ''.join(items) + '</g>'
 
-# sticker edge: a white rim then a black one, traced from the silhouette pieces
-silhouette = [BACK, BERET, CORD, TASSEL, KNOT, BOW]
-def rim(colour, width):
-    return f'<g fill="{colour}" stroke="{colour}" stroke-width="{width}" stroke-linejoin="miter" stroke-miterlimit="3">' + ''.join(f'<path d="{d}"/>' for d in silhouette) + '</g>'
+def outline(d, colour, width):
+    return f'<path d="{d}" fill="{colour}" stroke="{colour}" stroke-width="{width}" stroke-linejoin="miter" stroke-miterlimit="3"/>'
+
+# sticker edge per piece (black rim, then white), so each edge travels with its piece
+def rims(name, *shapes):
+    return G(name, *[outline(d, INK, 30) for d in shapes]) , G(name, *[outline(d, WHITE, 16) for d in shapes])
+
+pieces = [rims('back', BACK), rims('beret', BERET), rims('tassel', CORD, TASSEL, KNOT), rims('bow', BOW)]
+
+glasses = [f'<path d="{f}" fill="{INK}" stroke="{WHITE}" stroke-width="9" stroke-linejoin="miter"/>' for f in FRAMES]
+glasses.append(f'<path d="{ARMS}" fill="{INK}" stroke="{WHITE}" stroke-width="5"/>')
+glasses += [P(d, RED) for d in GLASS]
+# the glints sweep across, clipped to the lenses
+glasses.append('<clipPath id="lenses">' + ''.join(f'<path d="{d}"/>' for d in GLASS) + '</clipPath>')
+glasses.append('<g clip-path="url(#lenses)">' + G('glint', *[P(d, WHITE) for d in GLINTS], *[P(d, INK) for d in SLASH]) + '</g>')
+
+art = [black for black, _ in pieces] + [white for _, white in pieces]
+art += [
+    G('back', P(BACK, INK)),
+    G('flame-red', P(RED_FLAME, RED)),
+    G('flame-white', P(WHITE_FLAME, WHITE)),
+    *[G('ember', P(e, WHITE)) for e in EMBERS],
+    G('beret', P(BERET, INK), P(CROWN, RED), *[P(d, DEEP) for d in STREAKS], P(BRIM, WHITE)),
+    G('tassel', P(CORD, RED), P(TASSEL, RED), P(KNOT, WHITE)),
+    G('glasses', *glasses),
+    G('bow', f'<path d="{BOW}" fill="{INK}" stroke="{WHITE}" stroke-width="8"/>', P(BOW_KNOT, RED)),
+]
 
 out = Path(__file__).resolve().parents[2] / 'src' / 'avatar.svg'
 # the second view is the same drawing cropped to the glasses and beret, for the chat icon
 out.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 640 620" width="640" height="620">'
-               '<view id="face" viewBox="90 70 420 420"/>' + rim(INK, 30) + rim(WHITE, 16) + ''.join(art) + '</svg>')
+               '<view id="face" viewBox="90 70 420 420"/>' + ''.join(art) + '</svg>')
