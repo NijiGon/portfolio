@@ -39,7 +39,7 @@ const call = ([x, y, dx, dy, length, width, phase], i) => {
 const fragment = `
 precision mediump float;
 varying vec2 p;
-uniform float time;
+uniform float time, soft; // soft: one screen pixel, in drawing units
 
 float hash(float n) { return fract(sin(n * 91.345) * 43758.5453); }
 float wobble(float t) { float i = floor(t), f = fract(t); return mix(hash(i), hash(i + 1.0), f * f * (3.0 - 2.0 * f)); }
@@ -71,6 +71,8 @@ float flamelet(float k) {
 }
 
 void main() {
+  // Nothing burns out here, so skip the work.
+  if (p.x < -40.0 || p.x > 650.0 || p.y > 530.0) { gl_FragColor = vec4(0.0); return; }
   // The body of the fire, behind the face, with a rippling edge.
   vec2 q = p - vec2(295.0, 362.0);
   float a = atan(q.y, q.x);
@@ -80,9 +82,9 @@ void main() {
   ${tongues.map(call).join('')}
   for (int k = 0; k < 6; k++) outer = max(outer, flamelet(float(k) + 1.0));
 
-  float edge = smoothstep(-19.0, -17.0, outer);
-  float red = smoothstep(-1.0, 1.0, outer);
-  float white = smoothstep(-1.0, 1.0, inner);
+  float edge = smoothstep(-soft, soft, outer + 18.0);
+  float red = smoothstep(-soft, soft, outer);
+  float white = smoothstep(-soft, soft, inner);
   vec3 colour = mix(mix(vec3(0.043), vec3(0.898, 0.0, 0.122), red), vec3(1.0), white);
   gl_FragColor = vec4(colour * edge, edge);
 }`
@@ -113,17 +115,19 @@ export default function Fire() {
     gl.enableVertexAttribArray(corner)
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0)
     const time = gl.getUniformLocation(program, 'time')
+    const soft = gl.getUniformLocation(program, 'soft')
 
     host.current.append(canvas)
     host.current.parentElement.classList.add('on-fire')
 
-    // Flat colours survive being drawn a little small, and it is far less work.
+    // One canvas pixel per screen pixel, so the edges stay crisp. Capped for very dense screens.
     const size = () => {
-      const width = Math.min(480, Math.round(host.current.clientWidth * 0.65))
+      const width = Math.min(1600, Math.round(host.current.clientWidth * Math.min(window.devicePixelRatio, 2)))
       if (width && width !== canvas.width) {
         canvas.width = width
         canvas.height = Math.round((width * VIEW.height) / VIEW.width)
         gl.viewport(0, 0, canvas.width, canvas.height)
+        gl.uniform1f(soft, VIEW.width / width)
       }
     }
     const draw = (seconds) => {
